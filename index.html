@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search and browse American girls' and boys' series books from 1880–1960, including titles, authors, publishers, and illustrators.">
+  <title>Juvenile Series Books</title>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="site-title" href="index.html">Juvenile Series Books</a>
+    <nav class="site-nav">
+      <a href="pages/complete-series-list.html">Browse All Series</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <h1>Juvenile Series Books</h1>
+    <p>Search and browse American girls’ and boys’ series books from 1880–1960.</p>
+    <div class="search-wrap">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+      </svg>
+      <input id="search-input" class="search-input" type="search"
+             placeholder="Search by title, author, publisher…"
+             autocomplete="off" autofocus>
+    </div>
+    <p class="browse-hint">or <a href="pages/complete-series-list.html">browse the complete series list →</a></p>
+  </div>
+
+  <div id="results-area" class="container">
+    <div id="empty-state" class="empty-state">
+      <p>Enter a search term above, or <a href="pages/complete-series-list.html">browse all series alphabetically</a>.</p>
+    </div>
+    <div id="results-meta" class="results-meta" style="display:none">
+      <span id="results-count"></span>
+    </div>
+    <div id="results-grid" class="results-grid"></div>
+    <div id="no-results" class="no-results" style="display:none">
+      No series found matching your search. Try different keywords.
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Juvenile Series Books
+  </footer>
+
+  <script src="js/search-index.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
