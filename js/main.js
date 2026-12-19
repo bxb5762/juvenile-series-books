@@ -32,6 +32,7 @@
   const activeBox= $('active-genres');
   const clearBtn = $('clear-filters');
   const didYouMean = $('did-you-mean');
+  const NO_RESULTS = noRes.textContent.trim();
 
   const BATCH = 60;   // results drawn at a time; "Show more" adds another batch
 
@@ -227,7 +228,8 @@
   /* ---------- "Did you mean...?" ---------- */
 
   function showSuggestion(found) {
-    const fix = found.query.terms.length && !found.results.length
+    // Wait for the notes before suggesting: the word may be in them.
+    const fix = found.query.terms.length && !found.results.length && data.notesLoaded
       ? S.suggest(data, input.value) : null;
     didYouMean.innerHTML = fix
       ? `Did you mean <button type="button" class="suggestion">${S.escHtml(fix)}</button>?`
@@ -237,7 +239,10 @@
 
   /* ---------- update everything ---------- */
 
-  function update() {
+  // keepShown: redraw with at least as many results as are on screen now
+  // (used when the notes arrive, so the list doesn't jump back to 60).
+  function update(keepShown) {
+    const before = keepShown === true ? shown : 0;
     writeUrl();
     const found = S.search(data, input.value);
     showSuggestion(found);
@@ -264,7 +269,8 @@
     emptyEl.style.display = 'none';
     meta.style.display  = current.results.length ? 'flex' : 'none';
     noRes.style.display = current.results.length ? 'none' : 'block';
-    showNextBatch();
+    noRes.textContent = data.notesLoaded || !searching ? NO_RESULTS : 'Searching the series notes…';
+    do { showNextBatch(); } while (shown < before && shown < current.results.length);
   }
 
   /* ---------- events ---------- */
@@ -310,4 +316,15 @@
 
   readUrl();  // a search from the page address, a bookmark, or Back
   update();   // draw the filter buttons with their starting counts
+
+  // Load the notes in the background (js/search-notes.js, the largest part of
+  // the search data). Until they arrive, searches cover everything but the
+  // notes; then the current search runs again to include them.
+  const notesScript = document.createElement('script');
+  notesScript.src = 'js/search-notes.js';
+  notesScript.onload = () => {
+    S.addNotes(data, window.SEARCH_NOTES);
+    if (input.value.trim()) update(true);
+  };
+  document.body.appendChild(notesScript);
 }());

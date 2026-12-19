@@ -8,24 +8,50 @@ Requires BeautifulSoup:  pip3 install beautifulsoup4
 
 Only pages linked from pages/complete-series-list.html are indexed, so search and
 the browse list always agree. Unlisted pages and broken list links are reported.
-Each record keeps the shape js/main.js expects:
-title, author, file, type, genres, count, years, books, publishers, notes.
+Writes two files:
+  js/search-index.js  SEARCH_INDEX: title, author, file, type, genres, count,
+                      years, books, publishers (one record per series)
+  js/search-notes.js  SEARCH_NOTES: {file: full notes text}, loaded by the
+                      home page in the background
 """
 import glob, json, os, re, sys
 from bs4 import BeautifulSoup
 
-NOTES_MAX = 300          # same cap the previous index used
 YEAR = re.compile(r'^\d{4}s?$')
 
 def clean(el):
     return ' '.join(el.get_text().split()) if el else ''
 
+# Publisher names that contain a comma: "Lothrop, Lee & Shepard",
+# "Little, Brown & Co.", "Dodd, Mead & Co." and so on. When a comma-separated
+# piece follows one of these first words, it is part of the same name.
+COMMA_NAMES = {'lothrop', 'lothrop lee', 'little', 'dodd', 'doubleday', 'duell',
+               'farrar', 'harcourt', 'holt', 'small', 'ward'}
+# A piece like "& Shepard", "Inc." or "Publisher" also belongs to the name before it.
+NAME_TAIL = re.compile(r'(?i)^(&|and\b|inc\b|ltd\b|publishers?$)')
+
+def split_publishers(text):
+    """'Cupples & Leon, Grosset & Dunlap' -> two publishers, but
+    'Lothrop, Lee & Shepard' stays one."""
+    names = []
+    for piece in (x.strip() for x in text.split(',')):
+        if not piece:
+            continue
+        if names and (names[-1].lower() in COMMA_NAMES or NAME_TAIL.match(piece)):
+            names[-1] += ', ' + piece
+        else:
+            names.append(piece)
+    return names
+
 def publishers_from(meta):
     parts = [p.strip() for p in meta.split('·')]
     if not parts or not YEAR.match(parts[0]):
         return []
-    return [p for p in parts[1:]
-            if p and not re.match(r'(?i)(read it online|illustrated|by |frontispiece)', p)]
+    out = []
+    for p in parts[1:]:
+        if p and not re.match(r'(?i)(read it online|illustrated|by |frontispiece)', p):
+            out += split_publishers(p)
+    return out
 
 def record(path, root):
     s = BeautifulSoup(open(path, encoding='utf-8'), 'html.parser')
@@ -60,8 +86,15 @@ def record(path, root):
         'years': [min(years), max(years)] if years else [],
         'books': books,
         'publishers': pubs,
-        'notes': notes[:NOTES_MAX],
+        'notes': notes,
     }
+
+def write(path, name, data):
+    with open(path, 'w', encoding='utf-8') as fh:
+        fh.write(f'var {name}=')
+        json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
+        fh.write(';\n')
+    print(f'wrote {len(data)} records to {path} ({os.path.getsize(path) // 1024} KB)')
 
 def main(root):
     on_disk = {os.path.basename(f) for f in glob.glob(os.path.join(root, 'pages/series/*.html'))}
@@ -72,12 +105,11 @@ def main(root):
     files = [os.path.join(root, 'pages/series', f) for f in sorted(listed & on_disk)]
     recs = [record(f, root) for f in files]
     recs.sort(key=lambda r: r['title'].lower())
-    out = os.path.join(root, 'js/search-index.js')
-    with open(out, 'w', encoding='utf-8') as fh:
-        fh.write('var SEARCH_INDEX=')
-        json.dump(recs, fh, ensure_ascii=False, separators=(',', ':'))
-        fh.write(';\n')
-    print(f'wrote {len(recs)} records to {out}')
+    # Two files: the notes (the largest part) load in the background after the
+    # page is up, so title, author, book and publisher search is ready sooner.
+    notes = {r['file']: r.pop('notes') for r in recs}
+    write(os.path.join(root, 'js/search-index.js'), 'SEARCH_INDEX', recs)
+    write(os.path.join(root, 'js/search-notes.js'), 'SEARCH_NOTES', notes)
     for r in recs:
         if not r['title'] or not r['books']:
             print('  check:', r['file'], '(missing title or books)')

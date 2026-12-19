@@ -40,8 +40,6 @@ _Last updated: 2026-12-19_
 
 ### Content to fill in
 
-- [ ] **"Grosset & Leon" on `bomba.html`** (line 263, the 1938 book) is
-  probably "Grosset & Dunlap" or "Cupples & Leon".
 - [ ] **Melody Lane author looks wrong.** `melody-lane-mystery-stories.html`
   lists the author as "Lilian Garis Grosset". "Grosset" is probably the
   publisher (Grosset & Dunlap) added by mistake.
@@ -62,20 +60,16 @@ _Last updated: 2026-12-19_
 
 ### Search
 
-- [ ] **"tom s" also matches "Tom's".** Apostrophes are ignored, so "Uncle
-  Tom's Cabin" counts as a phrase match for "tom s". It ranks below the real
-  Tom S… series.
-- [ ] **Duplicate publishers on cards.** The rebuild tool splits a book's
-  publishers only on "·", not on commas, so "Cupples & Leon, Grosset & Dunlap"
-  counts as one publisher and "Cupples & Leon" as another (Bomba). Spelling
-  variants also count separately: "M.A. Donohue & Co." / "M.A. Donohue and
-  Co." (`bird-boys.html`), "A.L. Burt" / "A. L. Burt", "Cupples & Leon" /
-  "Cupples and Leon". About 25 series are affected.
-- [ ] **Notes are only partly searchable.** Only the first 300 characters of
-  each page's notes go into the search index (`NOTES_MAX` in
-  `tools/build-search-index.py`).
-- [ ] **The search file is large.** `js/search-index.js` is about 845 KB and
-  loads with the home page. Watch it as the collection grows.
+- [ ] **Watch the search file sizes.** `js/search-index.js` is about 540 KB
+  (about 140 KB as sent by a web server, which compresses it) and loads with
+  the home page; `js/search-notes.js` is about 790 KB and loads in the
+  background. Check them as the collection grows.
+- [ ] **Publisher names with and without "Co.".** Left as they are, since the
+  firms may have used both: "Lothrop, Lee & Shepard" / "Lothrop, Lee &
+  Shepard Co.", "Whitman Publishing" / "Whitman Publishing Co.", "World
+  Syndicate Publishing" / "... Co.", "Hearst's International Library" /
+  "... Co.". Whitman Authorized Edition numbers are written two ways: "#2300"
+  and "[2303]".
 
 ### Housekeeping
 
@@ -208,10 +202,29 @@ _Counted on 2026-12-19._
 - [x] Search box in the header of every series page and the complete list. It
   opens the home page's results. (The `TEMP.html` / `_TEMP.html` templates
   don't have it yet.)
-- [x] Text in quotes must match as a phrase: `"tom s"` lists only the Tom S…
-  series, with no "Other series" group.
+- [x] Text in quotes must match exactly: the same whole words in the same
+  order, with no plural folding or unfinished words. `"bob's"` finds "Bob's"
+  but not "Bob" or "Bobby". (Without quotes, "tom s" still lists Tom S…
+  series first.) "Did you mean" also completes half-typed quoted words:
+  `"bobs hil"` → "bobs hill".
 - [x] The "Other series with all these words" group no longer highlights
   one-letter words like the "s" in "tom s".
+- [x] A one-letter last search word must start its own word: "tom s" finds
+  Tom Slade but no longer "Uncle Tom's Cabin".
+- [x] Publishers: "and" changed to "&" in the publisher part of every
+  `book-entry-meta` line (289 entries on 57 pages), and the rebuild tool splits
+  publishers on commas ("Cupples & Leon, Grosset & Dunlap" is two) while
+  keeping names like "Lothrop, Lee & Shepard" whole.
+- [x] Publisher spellings made consistent on about 115 pages (650+ book
+  entries): one spelling per publisher ("A.L. Burt", "M.A. Donohue & Co.",
+  "Lothrop, Lee & Shepard", "Co." always with a period) and typos fixed
+  ("Grosseet", "J.P. Lippincott", "Whiteman", "Doubley", "Dodd, Mead anc Co.",
+  "Grosset * Dunlap", "alfield" and others). "Grosset & Leon" became
+  "Cupples & Leon" on `bomba.html` and "Grosset & Dunlap" on
+  `boys-of-columbia-high.html`.
+- [x] Full notes are searchable. The search data is split in two:
+  `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
+  notes, loaded in the background).
 
 ### 2026-12-19
 

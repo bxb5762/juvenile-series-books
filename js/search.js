@@ -14,8 +14,10 @@
  *  - Two or more words are also tried as a phrase: the words together, in
  *    order, with the last one allowed to be unfinished ("tom s" = "Tom S...").
  *    Phrase matches are listed first, then series that only contain the words.
- *  - Text in quotes must match as a phrase: '"tom s"' lists only Tom S...
- *    series; '"tom s" scout' also needs "scout" somewhere.
+ *  - Text in quotes must match exactly: the same whole words in the same
+ *    order, with no plural folding or unfinished words. '"bob's"' finds
+ *    "Bob's" but not "Bob" or "Bobby"; '"tom swift" scout' also needs
+ *    "scout" somewhere. Case, accents and hyphens still don't matter.
  *
  * Ranking: matches in the title count most, then author, book titles,
  * publishers, and notes least. A whole-word match beats a partial one.
@@ -87,6 +89,7 @@
    * exact = the match ends exactly at the end of a word.
    */
   function findIn(field, q) {
+    if (q.words) return findWords(field, q.words);
     var hits = [];
     if (!q.raw && !q.stem) return hits;
     [['raw', q.raw, q.lastRaw], ['stem', q.stem, q.lastStem]].forEach(function (pair) {
@@ -107,6 +110,12 @@
           // long as it starts at the start of a word: "tom s" matches
           // "Tom Slade", but "campfire girls" must not match "Girl Series".
           var unfinishedLast = q.prefix && endPos - lastLen === sq.starts[to];
+          // A one-letter last word must start its own word: "tom s" matches
+          // "Tom Slade" but not "Tom's" (apostrophes are ignored, so "Tom's"
+          // reads as "toms").
+          var gluedLetter = q.prefix && lastLen === 1 && to === from &&
+                            sq.at[endPos - 1] === undefined;
+          if (gluedLetter) { idx = sq.str.indexOf(needle, idx + 1); continue; }
           if (to === from || exact || unfinishedLast) {
             hits.push({ from: from, to: to, exact: exact });
           }
@@ -114,6 +123,17 @@
         idx = sq.str.indexOf(needle, idx + 1);
       }
     });
+    return hits;
+  }
+
+  /* Exact match for quoted text: the same whole words, in order. */
+  function findWords(field, words) {
+    var hits = [], toks = field.tokens, n = words.length;
+    for (var i = 0; i + n <= toks.length; i++) {
+      var k = 0;
+      while (k < n && toks[i + k].w === words[k]) k++;
+      if (k === n) hits.push({ from: i, to: i + n - 1, exact: true });
+    }
     return hits;
   }
 
@@ -147,9 +167,11 @@
     var quoted = m ? tokenize(m[1]).tokens : [];
     if (quoted.length) {
       var rest = tokenize(raw.slice(0, m.index) + ' ' + raw.slice(m.index + m[0].length)).tokens;
+      var exactPhrase = toPhrase(quoted);
+      exactPhrase.words = quoted.map(function (x) { return x.w; });
       return {
         terms: quoted.concat(rest).map(toTerm),
-        phrase: toPhrase(quoted),
+        phrase: exactPhrase,
         exact: true,
         extra: rest.map(toTerm)
       };
@@ -192,6 +214,19 @@
         notes: tokenize(item.notes)
       };
     });
+  }
+
+  /*
+   * Add the notes once js/search-notes.js has loaded ({file: notes text}).
+   * Until then, searches cover titles, authors, books and publishers only.
+   */
+  function addNotes(prepared, notes) {
+    prepared.forEach(function (e) {
+      var text = notes[e.item.file];
+      if (text) { e.item.notes = text; e.notes = tokenize(text); }
+    });
+    delete prepared._vocab;   // "Did you mean" now knows the notes' words too
+    prepared.notesLoaded = true;
   }
 
   /* Best score a query gets in one field (0 = no match). */
@@ -361,8 +396,7 @@
     if (!first) return null;
     var from = Math.max(0, first.from - SNIPPET_BEFORE);
     var to = Math.min(n.tokens.length - 1, first.to + SNIPPET_AFTER);
-    // Trailing "…" unless the excerpt reaches a real end of the notes (the
-    // index keeps only the start of long notes, so the text may stop mid-sentence).
+    // Trailing "…" unless the excerpt reaches the end of the notes.
     var endsCleanly = to === n.tokens.length - 1 && /[.!?"”)]\s*$/.test(n.text);
     return { label: 'Notes',
              html: (from > 0 ? '&hellip;' : '') + highlight(n, query, from, to) +
@@ -389,7 +423,7 @@
     });
     // Non-enumerable, so the cache doesn't show up as an extra series.
     Object.defineProperty(prepared, '_vocab', {
-      value: { known: Object.keys(known), suggest: suggest }
+      value: { known: Object.keys(known), suggest: suggest }, configurable: true
     });
     return prepared._vocab;
   }
@@ -417,45 +451,65 @@
     return prev[b.length];
   }
 
-  function closestWord(w, vocab) {
-    var max = w.length >= 6 ? 2 : w.length >= 4 ? 1 : 0;
-    if (!max) return null;
-    var best = null, bestD = max + 1, bestN = 0;
+  /* The closest words to `w`, best first (at most `limit`). In quotes, a
+     short word may also be completed ("hil" -> "hill"). */
+  function closestWords(w, vocab, quoted, limit) {
+    var max = w.length >= 6 ? 2 : w.length >= 4 ? 1 : (quoted && w.length === 3) ? 0.5 : 0;
+    if (!max) return [];
+    var found = [];
     Object.keys(vocab.suggest).forEach(function (v) {
-      if (v.length < 3) return;
+      if (v.length < 3 || v === w) return;
       // A whole-word match, or (slightly worse) the start of a longer word,
       // so a half-typed "stratemy" still finds "stratemeyer".
-      var d = distance(w, v, max);
-      if (v.length > w.length) d = Math.min(d, distance(w, v.slice(0, w.length), max) + 0.5);
-      var n = vocab.suggest[v];
-      if (d < bestD || (d === bestD && n > bestN)) { best = v; bestD = d; bestN = n; }
+      var d = distance(w, v, Math.ceil(max));
+      if (v.length > w.length) d = Math.min(d, distance(w, v.slice(0, w.length), Math.ceil(max)) + 0.5);
+      if (d <= max) found.push({ v: v, d: d, n: vocab.suggest[v] });
     });
-    return bestD <= max ? best : null;
+    found.sort(function (a, b) { return (a.d - b.d) || (b.n - a.n); });
+    return found.slice(0, limit).map(function (x) { return x.v; });
   }
 
   function suggest(prepared, raw) {
     var vocab = vocabulary(prepared);
     var tokens = tokenize(raw).tokens, out = raw, changed = false;
+    var quoted = QUOTED_RE.test(raw);
+    var unknown = [];
     for (var i = tokens.length - 1; i >= 0; i--) {   // right to left keeps positions valid
       var t = tokens[i];
-      var isKnown = vocab.known.some(function (v) {
-        return v.lastIndexOf(t.w, 0) === 0 || stem(v) === t.s;
-      });
-      if (isKnown) continue;
-      var fix = closestWord(t.w, vocab);
-      if (fix) {
-        var typed = raw.slice(t.start, t.end);
-        if (typed[0] !== typed[0].toLowerCase()) fix = fix[0].toUpperCase() + fix.slice(1);
-        out = out.slice(0, t.start) + fix + out.slice(t.end);
-        changed = true;
-      }
+      // In quotes a word must exist whole; otherwise its start is enough.
+      var isKnown = quoted
+        ? vocab.known.indexOf(t.w) !== -1
+        : vocab.known.some(function (v) {
+            return v.lastIndexOf(t.w, 0) === 0 || stem(v) === t.s;
+          });
+      if (!isKnown) unknown.push(t);
     }
+    if (!unknown.length) return null;
+    function withFix(text, t, fix) {
+      var typed = raw.slice(t.start, t.end);
+      if (typed[0] !== typed[0].toLowerCase()) fix = fix[0].toUpperCase() + fix.slice(1);
+      return text.slice(0, t.start) + fix + text.slice(t.end);
+    }
+    // One unknown word: try its closest few until one finds something.
+    // Several: use the closest for each.
+    if (unknown.length === 1) {
+      var options = closestWords(unknown[0].w, vocab, quoted, 5);
+      for (var j = 0; j < options.length; j++) {
+        var tryText = withFix(raw, unknown[0], options[j]);
+        if (search(prepared, tryText).results.length) return tryText;
+      }
+      return null;
+    }
+    unknown.forEach(function (t) {   // already right to left
+      var fix = closestWords(t.w, vocab, quoted, 1)[0];
+      if (fix) { out = withFix(out, t, fix); changed = true; }
+    });
     if (!changed || !search(prepared, out).results.length) return null;
     return out;
   }
 
   var api = {
-    prepare: prepare, search: search, matchingBooks: matchingBooks,
+    prepare: prepare, addNotes: addNotes, search: search, matchingBooks: matchingBooks,
     highlight: highlight, explain: explain, phraseOnly: phraseOnly, escHtml: escHtml,
     sortKey: sortKey, withoutShortWords: withoutShortWords, suggest: suggest,
     _internal: { tokenize: tokenize, parseQuery: parseQuery, stem: stem, norm: norm }

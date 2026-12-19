@@ -14,8 +14,12 @@ Each one also works from any other folder, because it finds the site on its own.
 
 ## build-search-index.py
 
-Regenerates `js/search-index.js`, the data the home page search box uses, by
-reading every series page linked from `pages/complete-series-list.html`.
+Regenerates the data the home page search box uses, by reading every series
+page linked from `pages/complete-series-list.html`. It writes two files:
+
+- `js/search-index.js`: everything except the notes. Loads with the home page.
+- `js/search-notes.js`: the full notes of every series. The home page loads it
+  in the background, so search is ready before the notes arrive.
 
 ### When to run it
 
@@ -54,8 +58,9 @@ python3 tools/build-search-index.py /path/to/site
 
 - **Reads:** `pages/complete-series-list.html`, to get the list of series, and
   each `pages/series/*.html` page that list links to.
-- **Writes:** `js/search-index.js`, which it overwrites completely. Don't edit
-  that file by hand, because the next run will replace your changes.
+- **Writes:** `js/search-index.js` and `js/search-notes.js`, which it
+  overwrites completely. Don't edit those files by hand, because the next run
+  will replace your changes.
 
 For each series it records:
 
@@ -69,15 +74,16 @@ For each series it records:
 | `count` | The number of `.book-entry` items (books in the series) |
 | `years` | `[first, last]`: the earliest and latest year that starts a `.book-entry-meta` line, or `[]` if none |
 | `books` | Each `.book-entry-title` in series order, then any `.aka-title` alternate titles |
-| `publishers` | The parts after the year in each `.book-entry-meta` line (e.g. `1930 · Cupples & Leon`) |
-| `notes` | The text of `.notes-content`, cut to the first 300 characters |
+| `publishers` | The parts after the year in each `.book-entry-meta` line (e.g. `1930 · Cupples & Leon`), split on commas, so `Cupples & Leon, Grosset & Dunlap` is two publishers. Names that contain a comma (`Lothrop, Lee & Shepard`, `Little, Brown & Co.`, `Dodd, Mead & Co.`) stay whole: see `COMMA_NAMES` in the script. Each publisher is listed once per series. |
+| `notes` | The full text of `.notes-content`. Written to `js/search-notes.js` (as `SEARCH_NOTES`, keyed by `file`), not to `js/search-index.js` |
 
 ### Output and warnings
 
 A normal run ends with a line like:
 
 ```
-wrote 952 records to .../js/search-index.js
+wrote 952 records to .../js/search-index.js (539 KB)
+wrote 952 records to .../js/search-notes.js (791 KB)
 ```
 
 It may also print:
@@ -96,9 +102,9 @@ It may also print:
 
 - Only pages in the complete series list are searchable, which keeps search and
   the browse list in agreement.
-- Notes are capped at 300 characters (`NOTES_MAX` at the top of the script) to
-  keep `js/search-index.js` small. Words past that point in a page's notes
-  won't match a search.
+- The full notes are searchable, but only once `js/search-notes.js` has loaded,
+  usually within a second. Until then the home page shows "Searching the
+  series notes…" instead of "no results".
 - Publisher text such as "Read it online!" or illustrator credits is filtered
   out of the publisher list.
 
