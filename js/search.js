@@ -14,6 +14,8 @@
  *  - Two or more words are also tried as a phrase: the words together, in
  *    order, with the last one allowed to be unfinished ("tom s" = "Tom S...").
  *    Phrase matches are listed first, then series that only contain the words.
+ *  - Text in quotes must match as a phrase: '"tom s"' lists only Tom S...
+ *    series; '"tom s" scout' also needs "scout" somewhere.
  *
  * Ranking: matches in the title count most, then author, book titles,
  * publishers, and notes least. A whole-word match beats a partial one.
@@ -115,28 +117,67 @@
     return hits;
   }
 
-  /* Turn the typed search into terms (and the whole thing as one phrase). */
-  function parseQuery(raw) {
-    var t = tokenize(raw).tokens;
-    var terms = t.map(function (x) { return { raw: x.w, stem: x.s }; });
-    var phrase = null;
-    if (terms.length > 1) {
-      // The words together, in order; the last one may be unfinished.
-      // Plurals are folded word by word, so the "s" in "tom s" stays an "s".
-      var last = t[t.length - 1];
-      phrase = {
-        raw:  t.map(function (x) { return x.w; }).join(''),
-        stem: t.map(function (x) { return x.s; }).join(''),
-        lastRaw: last.w.length, lastStem: last.s.length,
-        prefix: true
-      };
-    }
-    return { terms: terms, phrase: phrase };
+  function toTerm(x) { return { raw: x.w, stem: x.s }; }
+
+  /* Words as one phrase: together, in order; the last one may be unfinished.
+     Plurals are folded word by word, so the "s" in "tom s" stays an "s". */
+  function toPhrase(t) {
+    var last = t[t.length - 1];
+    return {
+      raw:  t.map(function (x) { return x.w; }).join(''),
+      stem: t.map(function (x) { return x.s; }).join(''),
+      lastRaw: last.w.length, lastStem: last.s.length,
+      prefix: true
+    };
   }
 
-  /* The same search, matching only as a phrase (used to highlight phrase results). */
+  // A quoted part of the search; the closing quote is optional while typing.
+  var QUOTED_RE = /["\u201c\u201d\u201e]([^"\u201c\u201d\u201e]*)(?:["\u201c\u201d\u201e]|$)/;
+
+  /*
+   * Turn the typed search into terms and a phrase.
+   *  - Normal: every word is a term, and two or more words also form a phrase.
+   *  - Quoted ('"tom s" scout'): the quoted words are the phrase and MUST
+   *    match as one (exact: true); words outside the quotes ("extra") must
+   *    also match somewhere.
+   */
+  function parseQuery(raw) {
+    raw = raw || '';
+    var m = QUOTED_RE.exec(raw);
+    var quoted = m ? tokenize(m[1]).tokens : [];
+    if (quoted.length) {
+      var rest = tokenize(raw.slice(0, m.index) + ' ' + raw.slice(m.index + m[0].length)).tokens;
+      return {
+        terms: quoted.concat(rest).map(toTerm),
+        phrase: toPhrase(quoted),
+        exact: true,
+        extra: rest.map(toTerm)
+      };
+    }
+    var t = tokenize(raw.replace(/["\u201c\u201d\u201e]/g, ' ')).tokens;
+    return {
+      terms: t.map(toTerm),
+      phrase: t.length > 1 ? toPhrase(t) : null,
+      exact: false,
+      extra: []
+    };
+  }
+
+  /* The same search, matching only as a phrase (used to highlight phrase
+     results), plus any words typed outside quotes. */
   function phraseOnly(query) {
-    return query.phrase ? { terms: [], phrase: query.phrase } : query;
+    return query.phrase
+      ? { terms: query.extra || [], phrase: query.phrase, exact: query.exact, extra: query.extra }
+      : query;
+  }
+
+  /* The same search without one-letter words, unless that would leave none.
+     Used to highlight the "Other series" group, so the "s" in "tom s" doesn't
+     mark every word starting with S. */
+  function withoutShortWords(query) {
+    var longer = query.terms.filter(function (t) { return t.raw.length > 1; });
+    if (!longer.length || longer.length === query.terms.length) return query;
+    return { terms: longer, phrase: query.phrase, exact: query.exact, extra: query.extra };
   }
 
   /* Prepare the index once: tokenize every field of every series. */
@@ -180,8 +221,14 @@
 
     var termScores = query.terms.map(best);
     var phraseScore = query.phrase ? best(query.phrase) : 0;
-    var allTerms = termScores.every(function (s) { return s > 0; });
-    if (!allTerms && !phraseScore) return null;
+    if (query.exact) {
+      // Quoted: the phrase must match, and so must every word outside the quotes.
+      if (!phraseScore) return null;
+      if (!query.extra.every(function (t) { return best(t) > 0; })) return null;
+    } else {
+      var allTerms = termScores.every(function (s) { return s > 0; });
+      if (!allTerms && !phraseScore) return null;
+    }
 
     var score = termScores.reduce(function (a, b) { return a + b; }, 0);
     score += phraseScore * PHRASE_BONUS;
@@ -275,12 +322,17 @@
     function shows(q) {
       return visible.some(function (f) { return findIn(f, q).length; });
     }
-    if (query.phrase && shows(query.phrase)) return null;
-    // What to look for: the search words not visible on the card, or, for a
-    // phrase-only search (phrase results), the phrase itself.
-    var missing = query.terms.length
-      ? query.terms.filter(function (t) { return !shows(t); })
-      : (query.phrase ? [query.phrase] : []);
+    // What to look for: the phrase if it doesn't show on the card (phrase
+    // results), otherwise the search words that don't show.
+    var missing;
+    if (query.phrase && shows(query.phrase)) {
+      missing = (query.extra || []).filter(function (t) { return !shows(t); });
+    } else if (query.phrase && !query.terms.length) {
+      missing = [query.phrase];
+    } else {
+      missing = query.terms.filter(function (t) { return !shows(t); });
+      if (query.phrase && query.exact) missing.push(query.phrase);
+    }
     if (!missing.length) return null;
     function has(f) {
       return missing.some(function (t) { return findIn(f, t).length; });
@@ -317,10 +369,95 @@
                    (endsCleanly ? '' : '&hellip;') };
   }
 
+  /*
+   * "Did you mean...?" For a search with no results, replace each word that
+   * appears nowhere in the collection with the closest word that does (one
+   * typo for 4-5 letter words, two for longer ones). Returns the corrected
+   * search text, or null if there's nothing better to offer.
+   */
+  function vocabulary(prepared) {
+    if (prepared._vocab) return prepared._vocab;
+    var known = {}, suggest = {};
+    function add(field, into) {
+      field.tokens.forEach(function (t) { into[t.w] = (into[t.w] || 0) + 1; });
+    }
+    prepared.forEach(function (e) {
+      [e.title, e.author].concat(e.books, e.publishers).forEach(function (f) {
+        add(f, suggest); add(f, known);
+      });
+      add(e.notes, known);
+    });
+    // Non-enumerable, so the cache doesn't show up as an extra series.
+    Object.defineProperty(prepared, '_vocab', {
+      value: { known: Object.keys(known), suggest: suggest }
+    });
+    return prepared._vocab;
+  }
+
+  /* Edit distance, counting a swap of two letters as one typo. Stops early. */
+  function distance(a, b, max) {
+    if (Math.abs(a.length - b.length) > max) return max + 1;
+    var prev2 = null, prev = [], cur, i, j;
+    for (j = 0; j <= b.length; j++) prev.push(j);
+    for (i = 1; i <= a.length; i++) {
+      cur = [i];
+      var rowMin = i;
+      for (j = 1; j <= b.length; j++) {
+        var cost = a[i - 1] === b[j - 1] ? 0 : 1;
+        var v = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + cost);
+        if (prev2 && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) {
+          v = Math.min(v, prev2[j - 2] + 1);
+        }
+        cur.push(v);
+        if (v < rowMin) rowMin = v;
+      }
+      if (rowMin > max) return max + 1;
+      prev2 = prev; prev = cur;
+    }
+    return prev[b.length];
+  }
+
+  function closestWord(w, vocab) {
+    var max = w.length >= 6 ? 2 : w.length >= 4 ? 1 : 0;
+    if (!max) return null;
+    var best = null, bestD = max + 1, bestN = 0;
+    Object.keys(vocab.suggest).forEach(function (v) {
+      if (v.length < 3) return;
+      // A whole-word match, or (slightly worse) the start of a longer word,
+      // so a half-typed "stratemy" still finds "stratemeyer".
+      var d = distance(w, v, max);
+      if (v.length > w.length) d = Math.min(d, distance(w, v.slice(0, w.length), max) + 0.5);
+      var n = vocab.suggest[v];
+      if (d < bestD || (d === bestD && n > bestN)) { best = v; bestD = d; bestN = n; }
+    });
+    return bestD <= max ? best : null;
+  }
+
+  function suggest(prepared, raw) {
+    var vocab = vocabulary(prepared);
+    var tokens = tokenize(raw).tokens, out = raw, changed = false;
+    for (var i = tokens.length - 1; i >= 0; i--) {   // right to left keeps positions valid
+      var t = tokens[i];
+      var isKnown = vocab.known.some(function (v) {
+        return v.lastIndexOf(t.w, 0) === 0 || stem(v) === t.s;
+      });
+      if (isKnown) continue;
+      var fix = closestWord(t.w, vocab);
+      if (fix) {
+        var typed = raw.slice(t.start, t.end);
+        if (typed[0] !== typed[0].toLowerCase()) fix = fix[0].toUpperCase() + fix.slice(1);
+        out = out.slice(0, t.start) + fix + out.slice(t.end);
+        changed = true;
+      }
+    }
+    if (!changed || !search(prepared, out).results.length) return null;
+    return out;
+  }
+
   var api = {
     prepare: prepare, search: search, matchingBooks: matchingBooks,
     highlight: highlight, explain: explain, phraseOnly: phraseOnly, escHtml: escHtml,
-    sortKey: sortKey,
+    sortKey: sortKey, withoutShortWords: withoutShortWords, suggest: suggest,
     _internal: { tokenize: tokenize, parseQuery: parseQuery, stem: stem, norm: norm }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

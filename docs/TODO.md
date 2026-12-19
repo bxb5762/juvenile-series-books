@@ -40,6 +40,8 @@ _Last updated: 2026-12-19_
 
 ### Content to fill in
 
+- [ ] **"Grosset & Leon" on `bomba.html`** (line 263, the 1938 book) is
+  probably "Grosset & Dunlap" or "Cupples & Leon".
 - [ ] **Melody Lane author looks wrong.** `melody-lane-mystery-stories.html`
   lists the author as "Lilian Garis Grosset". "Grosset" is probably the
   publisher (Grosset & Dunlap) added by mistake.
@@ -60,24 +62,15 @@ _Last updated: 2026-12-19_
 
 ### Search
 
-- [ ] **Exact phrase with quotes (optional).** Typing `"tom s"` in quotes
-  could show only the phrase matches and hide the "Other series" group.
-- [ ] **Noisy highlighting of one-letter words.** Below the "Other series with
-  all these words" divider, a one-letter search word like the "s" in "tom s"
-  highlights every word starting with S ("Tom Fairfield's **Schooldays**…
-  **Sea**… **Silver** **Star**"). Consider not highlighting one-letter words
-  in that group.
 - [ ] **"tom s" also matches "Tom's".** Apostrophes are ignored, so "Uncle
   Tom's Cabin" counts as a phrase match for "tom s". It ranks below the real
   Tom S… series.
-- [ ] **Duplicate publishers on cards.** Some series list the same publisher
-  twice (Bomba shows "Cupples & Leon" twice), probably from small spelling or
-  spacing differences on the page. The rebuild tool could merge them.
-- [ ] **No "Did you mean…?" for typos.** "Stratemyer" finds nothing.
-- [ ] **Search and filters aren't in the page address.** You can't bookmark
-  or share a search or filter, and pressing Back from a result can lose them.
-- [ ] **Search box only on the home page.** Series pages and the complete list
-  have none.
+- [ ] **Duplicate publishers on cards.** The rebuild tool splits a book's
+  publishers only on "·", not on commas, so "Cupples & Leon, Grosset & Dunlap"
+  counts as one publisher and "Cupples & Leon" as another (Bomba). Spelling
+  variants also count separately: "M.A. Donohue & Co." / "M.A. Donohue and
+  Co." (`bird-boys.html`), "A.L. Burt" / "A. L. Burt", "Cupples & Leon" /
+  "Cupples and Leon". About 25 series are affected.
 - [ ] **Notes are only partly searchable.** Only the first 300 characters of
   each page's notes go into the search index (`NOTES_MAX` in
   `tools/build-search-index.py`).
@@ -206,6 +199,19 @@ _Counted on 2026-12-19._
   book titles in series order before alternate titles.
 - [x] Fixed the year typo on `wilderness-mystery.html`: "The Diamond Cave
   Mystery" was dated 1562, now 1962.
+- [x] The search and filters are kept in the page address
+  (`index.html?q=tom+swift&type=boys-series&genres=scouting,mystery`), so a
+  search can be bookmarked or shared, and Back from a series page returns to it.
+- [x] "Did you mean…?" for typos: with no results, misspelled words are
+  replaced with the closest word in the collection ("stratemyer" →
+  stratemeyer, "tom swfit" → tom swift).
+- [x] Search box in the header of every series page and the complete list. It
+  opens the home page's results. (The `TEMP.html` / `_TEMP.html` templates
+  don't have it yet.)
+- [x] Text in quotes must match as a phrase: `"tom s"` lists only the Tom S…
+  series, with no "Other series" group.
+- [x] The "Other series with all these words" group no longer highlights
+  one-letter words like the "s" in "tom s".
 
 ### 2026-12-19
 

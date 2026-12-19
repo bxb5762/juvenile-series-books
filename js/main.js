@@ -8,6 +8,11 @@
  *  - Genres: any number; a series must have ALL the picked genres.
  *  - Filters work with or without a search. With an empty search box they
  *    list every matching series A-Z, so people can browse by type and genre.
+ *
+ * The search and filters are kept in the page address, e.g.
+ *   index.html?q=tom+swift&type=boys-series&genres=scouting,mystery
+ * so a search can be bookmarked or shared, Back from a series page returns
+ * to it, and the search boxes on other pages can open results here.
  */
 (function () {
   const S        = window.SeriesSearch;
@@ -26,6 +31,7 @@
   const genreBox = $('genre-panel');
   const activeBox= $('active-genres');
   const clearBtn = $('clear-filters');
+  const didYouMean = $('did-you-mean');
 
   const BATCH = 60;   // results drawn at a time; "Show more" adds another batch
 
@@ -137,9 +143,10 @@
   }
 
   function cardHtml({ item, entry, phrase }, fullQuery) {
-    // Phrase results highlight only the phrase ("Tom S" in "Tom Slade"),
-    // not every word starting with "s".
-    const query = phrase ? S.phraseOnly(fullQuery) : fullQuery;
+    // Phrase results highlight only the phrase ("Tom S" in "Tom Slade"); the
+    // other results skip one-letter words, so the "s" in "tom s" doesn't mark
+    // every word starting with S.
+    const query = phrase ? S.phraseOnly(fullQuery) : S.withoutShortWords(fullQuery);
     const searching = fullQuery.terms.length > 0;
     const books = searching ? S.matchingBooks(entry, query, 4) : [];
     const why   = searching ? S.explain(entry, query, books) : null;
@@ -195,10 +202,45 @@
     updateCountAndButton();
   }
 
+  /* ---------- the page address ---------- */
+
+  function readUrl() {
+    const p = new URLSearchParams(location.search);
+    input.value = p.get('q') || '';
+    filters.type = TYPES.includes(p.get('type')) ? p.get('type') : '';
+    filters.genres = new Set((p.get('genres') || '').split(',').filter(g => GENRES.includes(g)));
+  }
+
+  function writeUrl() {
+    const parts = [];
+    const q = input.value.trim();
+    if (q) parts.push('q=' + encodeURIComponent(q).replace(/%20/g, '+'));
+    if (filters.type) parts.push('type=' + filters.type);
+    if (filters.genres.size) parts.push('genres=' + [...filters.genres].join(','));
+    const url = location.pathname + (parts.length ? '?' + parts.join('&') : '') + location.hash;
+    // replaceState: typing doesn't add a Back-button step per letter.
+    if (url !== location.pathname + location.search + location.hash) {
+      history.replaceState(null, '', url);
+    }
+  }
+
+  /* ---------- "Did you mean...?" ---------- */
+
+  function showSuggestion(found) {
+    const fix = found.query.terms.length && !found.results.length
+      ? S.suggest(data, input.value) : null;
+    didYouMean.innerHTML = fix
+      ? `Did you mean <button type="button" class="suggestion">${S.escHtml(fix)}</button>?`
+      : '';
+    didYouMean.style.display = fix ? '' : 'none';
+  }
+
   /* ---------- update everything ---------- */
 
   function update() {
+    writeUrl();
     const found = S.search(data, input.value);
+    showSuggestion(found);
     const searching = found.query.terms.length > 0;
     const base = searching ? found.results : ALL;
 
@@ -228,6 +270,13 @@
   /* ---------- events ---------- */
 
   input.addEventListener('input', update);
+  didYouMean.addEventListener('click', e => {
+    const b = e.target.closest('button.suggestion');
+    if (!b) return;
+    input.value = b.textContent;
+    update();
+    input.focus();
+  });
   moreBtn.addEventListener('click', showNextBatch);
 
   typeBox.addEventListener('click', e => {
@@ -259,5 +308,6 @@
     update();
   });
 
+  readUrl();  // a search from the page address, a bookmark, or Back
   update();   // draw the filter buttons with their starting counts
 }());

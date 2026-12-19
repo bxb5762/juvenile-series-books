@@ -657,3 +657,22 @@ mark {
   color: var(--text);
   line-height: 1.55;
 }
+
+/* ─── "Did you mean…?" ─────────────────────────────────────────── */
+.did-you-mean {
+  text-align: center;
+  margin: 1.5rem 0 -.5rem;
+  color: var(--text);
+}
+.did-you-mean .suggestion {
+  font: inherit;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--link);
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.did-you-mean .suggestion:hover { color: var(--link-hover); }
