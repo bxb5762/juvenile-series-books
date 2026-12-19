@@ -57,8 +57,15 @@ _Last updated: 2026-12-19_
 
 ### Search
 
-- [ ] **Search matching is loose.** Each word only has to appear somewhere, so
-  "air mail" also matches "Mail-Order Frank".
+- [ ] **"Show more" for long result lists.** Only the first 60 results are
+  shown, even when the count says more were found.
+- [ ] **Results don't say why they matched.** If the match is in the notes or a
+  publisher, the card doesn't show it. Cards don't show the tags either.
+- [ ] **No "Did you mean…?" for typos.** "Stratemyer" finds nothing.
+- [ ] **Search isn't in the page address.** You can't bookmark or share a
+  search, and pressing Back from a result can lose it.
+- [ ] **Search box only on the home page.** Series pages and the complete list
+  have none.
 - [ ] **Search ignores the tags.** You can't search or filter by series type or
   genre.
 - [ ] **Notes are only partly searchable.** Only the first 300 characters of
@@ -151,6 +158,19 @@ _Counted on 2026-12-19._
 ---
 
 ## Closed issues
+
+### 2026-12-19 (search)
+
+- [x] Search matches the start of words only, so "war" no longer finds
+  "Edward" and "air" no longer finds "fair".
+- [x] Spaces, hyphens and punctuation are ignored: "campfire", "camp fire" and
+  "Camp-Fire" find the same series.
+- [x] Plurals match singulars: "scouts" = "scout", "stories" = "story".
+- [x] Results are ranked by where the words match (title, then author, book
+  titles, publishers, notes). Ties sort alphabetically, ignoring a leading
+  "The" or "A".
+- [x] Moved the search logic into `js/search.js`, separate from the page code
+  in `js/main.js`.
 
 ### 2026-12-19
 
