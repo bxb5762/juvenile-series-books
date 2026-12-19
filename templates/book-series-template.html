@@ -1,0 +1,108 @@
+<!doctype html>
+<!--
+  BOOK SERIES PAGE TEMPLATE (delete this comment in your copy)
+
+  1. Copy this file to pages/series/<series-name>.html, using hyphens:
+     pages/series/tom-swift.html
+  2. Replace the placeholders:
+       TITLE, AUTHOR        series title and author (in <title>, <h1> and "By")
+       FILE-NAME            the file name without .html: tom-swift
+       SERIES-TYPE          girls-series, boys-series, mixed-series or family-series
+       GENRES               up to 4 genres from docs/series-tags.md, separated by
+                            spaces, or TBD if unsure
+       XXX                  the series overview; or "Series Overview Needed..."
+       FIX                  the Goodreads URL; if there isn't one yet, put the
+                            <br /><br /> and the link inside an HTML comment,
+                            as on the 31 pages listed in docs/TODO.md
+       BOOK_n, AUTH_n       each book's title and author; delete the
+                            book-entry-author line if it's the series author
+       19XX · PUB           year and publisher(s): "1926 · Cupples & Leon,
+                            Grosset & Dunlap" (use "&", and "Co." with a period)
+  3. Optional parts, shown in BOOK_1: a summary (book-entry-blurb), an
+     alternate title (book-entry-aka) and additional info (book-entry-info).
+     Delete any you don't need. Copy a whole <li class="book-entry"> for
+     more books.
+  4. Add the page to pages/complete-series-list.html, then rebuild the search:
+     python3 tools/build-search-index.py
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <title>TITLE — AUTHOR</title>
+    <link href="../../css/main.css" rel="stylesheet" />
+  </head>
+  <body
+    data-page-id="series-page"
+    data-series-id="FILE-NAME"
+    data-series-type="SERIES-TYPE"
+    data-genres="GENRES"
+  >
+    <header class="site-header">
+      <a class="site-title" href="../../index.html">Juvenile Series Books</a>
+      <form class="site-search" action="../../index.html" method="get" role="search">
+        <input type="search" name="q" placeholder="Search series…" aria-label="Search series" />
+      </form>
+      <nav class="site-nav">
+        <a href="../complete-series-list.html">All Series A–Z</a>
+      </nav>
+    </header>
+    <main class="container">
+      <div class="series-hero">
+        <h1>TITLE</h1>
+        <p class="series-author">By AUTHOR</p>
+      </div>
+      <div class="series-layout">
+        <section class="notes-section">
+          <h2 class="section-heading">Notes</h2>
+          <div class="notes-content">
+            <p>
+              XXX
+              <br /><br />
+              <a href="FIX">Goodreads URL</a>
+            </p>
+          </div>
+        </section>
+        <section class="titles-section">
+          <h2 class="section-heading">Titles</h2>
+          <ol class="book-list">
+            <li class="book-entry">
+              <div class="book-entry-title">BOOK_1</div>
+              <div class="book-entry-author">by AUTH_1</div>
+              <div class="book-entry-meta">19XX · PUB</div>
+              <div class="book-entry-blurb">
+                SUMMARY (optional)
+              </div>
+              <div class="book-entry-aka">
+                <span class="aka-label">Alternate Title</span>
+                <span class="aka-title">ALTERNATE TITLE (optional)</span>
+              </div>
+              <div class="book-entry-info">
+                <span class="info-label">Additional Info</span>
+                <span class="info-text">
+                  ADDITIONAL INFO (optional)
+                </span>
+              </div>
+            </li>
+            <li class="book-entry">
+              <div class="book-entry-title">BOOK_2</div>
+              <div class="book-entry-author">by AUTH_2</div>
+              <div class="book-entry-meta">19XX · PUB</div>
+            </li>
+            <li class="book-entry">
+              <div class="book-entry-title">BOOK_3</div>
+              <div class="book-entry-author">by AUTH_3</div>
+              <div class="book-entry-meta">19XX · PUB</div>
+            </li>
+            <li class="book-entry">
+              <div class="book-entry-title">BOOK_4</div>
+              <div class="book-entry-author">by AUTH_4</div>
+              <div class="book-entry-meta">19XX · PUB</div>
+            </li>
+          </ol>
+        </section>
+      </div>
+    </main>
+    <footer class="site-footer">Juvenile Series Books</footer>
+  </body>
+</html>

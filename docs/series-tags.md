@@ -5,7 +5,9 @@ types and genres, and how to write them. When you tag a page, take the values
 from here.
 
 For open tagging work (pages still marked `TBD`, tags to review), see
-[TODO.md](TODO.md).
+[TODO.md](TODO.md). To start a new series page, copy
+[`templates/book-series-template.html`](../templates/book-series-template.html);
+it has these tags ready to fill in.
 
 ---
 

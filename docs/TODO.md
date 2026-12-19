@@ -194,8 +194,7 @@ _Counted on 2026-12-19._
   replaced with the closest word in the collection ("stratemyer" →
   stratemeyer, "tom swfit" → tom swift).
 - [x] Search box in the header of every series page and the complete list. It
-  opens the home page's results. (The `TEMP.html` / `_TEMP.html` templates
-  don't have it yet.)
+  opens the home page's results.
 - [x] Text in quotes must match exactly: the same whole words in the same
   order, with no plural folding or unfinished words. `"bob's"` finds "Bob's"
   but not "Bob" or "Bobby". (Without quotes, "tom s" still lists Tom S…
@@ -228,8 +227,12 @@ _Counted on 2026-12-19._
   14 most-used genres and an A–Z card. The filter buttons appear once there
   are results. Removed the repeated "browse the complete series list" links
   and the "Enter a search term above" sentence.
-- [x] Header link renamed "Browse All Series" → "All Series A–Z" on every page
-  (the `TEMP.html` / `_TEMP.html` templates still say "Browse All Series").
+- [x] Header link renamed "Browse All Series" → "All Series A–Z" on every page.
+- [x] The two identical page templates (`pages/series/TEMP.html` and
+  `_TEMP.html`) replaced by one, `templates/book-series-template.html`, now in
+  GitHub. It matches the current pages (body tags, header search box, "All
+  Series A–Z" link), shows the optional book parts, and has instructions at
+  the top.
 - [x] A–Z order ignores leading punctuation: `The "Little Girl" Series` files
   under L, `(Harper's) Camp Life` under H.
 - [x] Full notes are searchable. The search data is split in two:
@@ -250,7 +253,8 @@ _Counted on 2026-12-19._
 - [x] Renamed all files from underscores to hyphens and updated every link.
 - [x] Fixed the `xhttps://` link on `helping-hand.html`.
 - [x] Put the site under git and on GitHub (`bxb5762/juvenile-series-books`).
-  The `TEMP.html` and `_TEMP.html` templates stay local only.
+  (The page templates were kept local at first; see the template entry
+  above.)
 - [x] Replaced placeholder notes ("XXX", "xxxx", "No notes available",
   "No Notes", "No Information") with "Series Overview Needed...".
 - [x] Commented out 31 Goodreads links that pointed to `FIX`.

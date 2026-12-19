@@ -3,7 +3,3 @@
 __pycache__/
 *.swp
 node_modules/
-
-# Page templates: kept locally, not published
-pages/series/TEMP.html
-pages/series/_TEMP.html

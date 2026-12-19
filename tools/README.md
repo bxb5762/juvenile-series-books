@@ -91,9 +91,8 @@ It may also print:
 - **`BROKEN list link: <file>`**: the complete series list links to a page
   that doesn't exist. Fix the link in `pages/complete-series-list.html`.
 - **`not listed (skipped): <file>`**: a page exists in `pages/series/` but the
-  complete series list doesn't link to it, so it isn't searchable. This is
-  expected for the `TEMP.html` and `_TEMP.html` templates. For any other page,
-  add it to the list if it should be searchable.
+  complete series list doesn't link to it, so it isn't searchable. Add it to
+  the list if it should be searchable.
 - **`check: <file> (missing title or books)`**: the page was indexed but has no
   title or no book entries. Its HTML probably doesn't follow the standard
   series-page layout.
