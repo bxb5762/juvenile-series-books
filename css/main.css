@@ -69,6 +69,100 @@
 .browse-hint a { color: #d6d3d1; }
 .browse-hint a:hover { color: #fff; }
 
+/* ─── Search filters (series type and genres) ─────────────────── */
+.filters {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.filter-row + .filter-row { margin-top: .6rem; }
+
+.filter-btn,
+.genre-toggle,
+.active-genre,
+.clear-filters {
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.2;
+  padding: .35rem .75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filter-btn {
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  transition: border-color .12s, background .12s, color .12s;
+}
+.filter-btn:hover:not(:disabled) { border-color: var(--accent); }
+.filter-btn.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.filter-btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+.filter-count {
+  font-size: .7rem;
+  opacity: .7;
+  margin-left: .15rem;
+}
+
+.genre-toggle {
+  border: 1px solid var(--accent);
+  background: var(--bg-card);
+  color: var(--accent);
+  font-weight: 600;
+}
+.genre-toggle::after {
+  content: " ▾";
+  font-size: .7rem;
+}
+.genre-toggle[aria-expanded="true"]::after { content: " ▴"; }
+
+.active-genres {
+  display: contents;
+}
+
+.active-genre {
+  border: 1px solid var(--accent);
+  background: #fef3c7;
+  color: var(--accent-dark);
+}
+.active-genre:hover { background: #fde68a; }
+
+.clear-filters {
+  border: none;
+  background: none;
+  color: var(--link);
+  text-decoration: underline;
+  padding-left: .25rem;
+}
+.clear-filters:hover { color: var(--link-hover); }
+
+.genre-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  margin-top: .75rem;
+  padding: .9rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
 /* ─── Search results ──────────────────────────────────────────── */
 #results-area { flex: 1; }
 
@@ -157,6 +251,21 @@
 
 .snippet-books { margin-top: .2rem; }
 
+/* "+ 9 more" after a series' first books: no marker, not italic */
+.result-card-books li.more-books {
+  font-style: normal;
+  color: var(--accent);
+  font-weight: 500;
+}
+.result-card-books li.more-books::before { content: none; }
+
+/* "6 books · 1912–1937" under the author */
+.result-card-info {
+  font-size: .75rem;
+  color: var(--text-muted);
+  margin: -.35rem 0 .5rem;
+}
+
 /* Series type and genre labels on a result card */
 .result-card-tags {
   display: flex;
@@ -181,6 +290,13 @@
   color: var(--accent);
   background: #fef3c7;
   font-weight: 600;
+}
+
+/* A genre the results are filtered by */
+.tag-on {
+  border-color: var(--accent);
+  color: var(--accent-dark);
+  background: #fde68a;
 }
 
 /* "Why it matched" excerpt, when the match isn't in the title or books shown */

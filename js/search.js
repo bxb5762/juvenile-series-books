@@ -320,6 +320,7 @@
   var api = {
     prepare: prepare, search: search, matchingBooks: matchingBooks,
     highlight: highlight, explain: explain, phraseOnly: phraseOnly, escHtml: escHtml,
+    sortKey: sortKey,
     _internal: { tokenize: tokenize, parseQuery: parseQuery, stem: stem, norm: norm }
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

@@ -32,8 +32,18 @@
   </div>
 
   <div id="results-area" class="container">
+    <div id="filters" class="filters">
+      <div id="type-filters" class="filter-row type-filters" role="group" aria-label="Series type"></div>
+      <div class="filter-row">
+        <button id="genre-toggle" class="genre-toggle" type="button"
+                aria-expanded="false" aria-controls="genre-panel">Genres</button>
+        <div id="active-genres" class="active-genres"></div>
+        <button id="clear-filters" class="clear-filters" type="button" style="display:none">Clear filters</button>
+      </div>
+      <div id="genre-panel" class="genre-panel" role="group" aria-label="Genres" style="display:none"></div>
+    </div>
     <div id="empty-state" class="empty-state">
-      <p>Enter a search term above, or <a href="pages/complete-series-list.html">browse all series alphabetically</a>.</p>
+      <p>Enter a search term above, pick a series type or genre, or <a href="pages/complete-series-list.html">browse all series alphabetically</a>.</p>
     </div>
     <div id="results-meta" class="results-meta" style="display:none">
       <span id="results-count"></span>
@@ -43,7 +53,7 @@
       <button id="show-more" class="show-more" type="button">Show more</button>
     </div>
     <div id="no-results" class="no-results" style="display:none">
-      No series found matching your search. Try different keywords.
+      No series match your search and filters. Try different keywords, or remove a filter.
     </div>
   </div>
 

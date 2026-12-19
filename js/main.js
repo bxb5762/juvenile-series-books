@@ -1,18 +1,31 @@
 /*
- * Home page search box. The matching and ranking live in js/search.js;
- * this file only reads the box and draws the results.
+ * Home page: search box, series-type and genre filters, and the result cards.
+ * The matching and ranking live in js/search.js; this file reads the controls
+ * and draws the results.
+ *
+ * Filters:
+ *  - Series type: one of All / Boys / Girls / Boys & Girls / Family.
+ *  - Genres: any number; a series must have ALL the picked genres.
+ *  - Filters work with or without a search. With an empty search box they
+ *    list every matching series A-Z, so people can browse by type and genre.
  */
 (function () {
   const S        = window.SeriesSearch;
   const data     = S.prepare(SEARCH_INDEX);
-  const input    = document.getElementById('search-input');
-  const grid     = document.getElementById('results-grid');
-  const meta     = document.getElementById('results-meta');
-  const countEl  = document.getElementById('results-count');
-  const noRes    = document.getElementById('no-results');
-  const emptyEl  = document.getElementById('empty-state');
-  const moreWrap = document.getElementById('show-more-wrap');
-  const moreBtn  = document.getElementById('show-more');
+  const $        = id => document.getElementById(id);
+  const input    = $('search-input');
+  const grid     = $('results-grid');
+  const meta     = $('results-meta');
+  const countEl  = $('results-count');
+  const noRes    = $('no-results');
+  const emptyEl  = $('empty-state');
+  const moreWrap = $('show-more-wrap');
+  const moreBtn  = $('show-more');
+  const typeBox  = $('type-filters');
+  const genreBtn = $('genre-toggle');
+  const genreBox = $('genre-panel');
+  const activeBox= $('active-genres');
+  const clearBtn = $('clear-filters');
 
   const BATCH = 60;   // results drawn at a time; "Show more" adds another batch
 
@@ -23,9 +36,67 @@
     'mixed-series':  'Boys & Girls',
     'family-series': 'Family'
   };
+  const TYPES = Object.keys(TYPE_LABELS);
 
+  // Every genre used in the data, A-Z, so new genres show up automatically.
+  const GENRES = [...new Set(SEARCH_INDEX.flatMap(i => i.genres || []))].sort();
+  const genreLabel = g => g.replace(/-/g, ' ');
+
+  // Everything, for browsing with an empty search box: A-Z by title.
+  const ALL = data
+    .map(e => ({ item: e.item, entry: e, score: 0, phrase: false }))
+    .sort((a, b) => S.sortKey(a.item.title)
+      .localeCompare(S.sortKey(b.item.title), 'en', { sensitivity: 'base' }));
+
+  const filters = { type: '', genres: new Set() };
   let current = { query: null, results: [] };
   let shown = 0;
+
+  /* ---------- filtering ---------- */
+
+  function hasType(r, type) { return !type || r.item.type === type; }
+  function hasGenres(r, genres) {
+    const g = r.item.genres || [];
+    for (const x of genres) if (!g.includes(x)) return false;
+    return true;
+  }
+  function filtersOn() { return !!filters.type || filters.genres.size > 0; }
+
+  /* ---------- filter controls ---------- */
+
+  function filterButton(attr, value, label, count, pressed) {
+    const disabled = count === 0 && !pressed;
+    return `<button type="button" class="filter-btn${pressed ? ' is-on' : ''}"
+      data-${attr}="${S.escHtml(value)}" aria-pressed="${pressed}"${disabled ? ' disabled' : ''}>
+      ${S.escHtml(label)} <span class="filter-count">${count}</span></button>`;
+  }
+
+  // Counts show how many series each choice would give, given everything else.
+  function drawFilters(base) {
+    const inGenres = base.filter(r => hasGenres(r, filters.genres));
+    typeBox.innerHTML =
+      filterButton('type', '', 'All', inGenres.length, !filters.type) +
+      TYPES.map(t => filterButton('type', t, TYPE_LABELS[t],
+        inGenres.filter(r => hasType(r, t)).length, filters.type === t)).join('');
+
+    const inType = base.filter(r => hasType(r, filters.type));
+    genreBox.innerHTML = GENRES.map(g => {
+      const on = filters.genres.has(g);
+      const wanted = on ? filters.genres : new Set([...filters.genres, g]);
+      return filterButton('genre', g, genreLabel(g),
+        inType.filter(r => hasGenres(r, wanted)).length, on);
+    }).join('');
+
+    const n = filters.genres.size;
+    genreBtn.textContent = n ? `Genres (${n})` : 'Genres';
+    activeBox.innerHTML = [...filters.genres].map(g =>
+      `<button type="button" class="active-genre" data-genre="${S.escHtml(g)}"
+         aria-label="Remove ${S.escHtml(genreLabel(g))} filter">${S.escHtml(genreLabel(g))} ×</button>`
+    ).join('');
+    clearBtn.style.display = filtersOn() ? '' : 'none';
+  }
+
+  /* ---------- result cards ---------- */
 
   function tagsHtml(item) {
     const tags = [];
@@ -33,25 +104,55 @@
       tags.push(`<span class="tag tag-type">${TYPE_LABELS[item.type]}</span>`);
     }
     (item.genres || []).forEach(g => {
-      tags.push(`<span class="tag">${S.escHtml(g.replace(/-/g, ' '))}</span>`);
+      const on = filters.genres.has(g) ? ' tag-on' : '';
+      tags.push(`<span class="tag${on}">${S.escHtml(genreLabel(g))}</span>`);
     });
     return tags.length ? `<div class="result-card-tags">${tags.join('')}</div>` : '';
+  }
+
+  const DEFAULT_BOOKS = 3;   // books listed on a card when nothing more specific matched
+
+  // "6 books · 1912–1937"
+  function infoLine(item) {
+    const parts = [];
+    if (item.count) parts.push(item.count === 1 ? '1 book' : `${item.count} books`);
+    const y = item.years || [];
+    if (y.length) parts.push(y[0] === y[1] ? String(y[0]) : `${y[0]}–${y[1]}`);
+    return parts.length ? `<div class="result-card-info">${parts.join(' · ')}</div>` : '';
+  }
+
+  function bookList(items, query, extra) {
+    return `<ul class="result-card-books">${
+      items.map(b => `<li>${S.highlight(b, query)}</li>`).join('')
+    }${extra ? `<li class="more-books">${extra}</li>` : ''}</ul>`;
+  }
+
+  // The series' first books in order, then "+ N more". Book titles come first
+  // in entry.books (alternate titles follow them), so slicing is safe.
+  function defaultBooks(item, entry, query) {
+    const n = Math.min(DEFAULT_BOOKS, item.count || 0);
+    if (!n) return '';
+    const rest = (item.count || 0) - n;
+    return bookList(entry.books.slice(0, n), query, rest > 0 ? `+ ${rest} more` : '');
   }
 
   function cardHtml({ item, entry, phrase }, fullQuery) {
     // Phrase results highlight only the phrase ("Tom S" in "Tom Slade"),
     // not every word starting with "s".
     const query = phrase ? S.phraseOnly(fullQuery) : fullQuery;
-    const books = S.matchingBooks(entry, query, 4);
-    const why   = S.explain(entry, query, books);
+    const searching = fullQuery.terms.length > 0;
+    const books = searching ? S.matchingBooks(entry, query, 4) : [];
+    const why   = searching ? S.explain(entry, query, books) : null;
+    // Searching: the matching books. Otherwise (browsing by filter, or the
+    // match was only in the notes or publisher): the series' first books.
+    const booksHtml = books.length ? bookList(books, query) : defaultBooks(item, entry, query);
     return `
       <a class="result-card" href="${S.escHtml(item.file)}">
         <div class="result-card-title">${S.highlight(entry.title, query)}</div>
         ${item.author ? `<div class="result-card-author">${S.highlight(entry.author, query)}</div>` : ''}
+        ${infoLine(item)}
         ${tagsHtml(item)}
-        ${books.length
-          ? `<ul class="result-card-books">${books.map(b => `<li>${S.highlight(b, query)}</li>`).join('')}</ul>`
-          : ''}
+        ${booksHtml}
         ${why
           ? `<div class="result-card-snippet"><span class="snippet-label">${why.label}:</span> ${why.html}</div>`
           : ''}
@@ -94,12 +195,23 @@
     updateCountAndButton();
   }
 
-  function runSearch(raw) {
-    current = S.search(data, raw);
+  /* ---------- update everything ---------- */
+
+  function update() {
+    const found = S.search(data, input.value);
+    const searching = found.query.terms.length > 0;
+    const base = searching ? found.results : ALL;
+
+    drawFilters(base);
+
+    current = {
+      query: found.query,
+      results: base.filter(r => hasType(r, filters.type) && hasGenres(r, filters.genres))
+    };
     shown = 0;
     grid.innerHTML = '';
 
-    if (!current.query.terms.length) {
+    if (!searching && !filtersOn()) {
       meta.style.display = 'none';
       noRes.style.display = 'none';
       moreWrap.style.display = 'none';
@@ -113,6 +225,39 @@
     showNextBatch();
   }
 
-  input.addEventListener('input', e => runSearch(e.target.value));
+  /* ---------- events ---------- */
+
+  input.addEventListener('input', update);
   moreBtn.addEventListener('click', showNextBatch);
+
+  typeBox.addEventListener('click', e => {
+    const b = e.target.closest('button[data-type]');
+    if (!b) return;
+    filters.type = b.dataset.type;
+    update();
+  });
+
+  function toggleGenre(e) {
+    const b = e.target.closest('button[data-genre]');
+    if (!b || b.disabled) return;
+    const g = b.dataset.genre;
+    if (filters.genres.has(g)) filters.genres.delete(g); else filters.genres.add(g);
+    update();
+  }
+  genreBox.addEventListener('click', toggleGenre);
+  activeBox.addEventListener('click', toggleGenre);
+
+  genreBtn.addEventListener('click', () => {
+    const open = genreBtn.getAttribute('aria-expanded') !== 'true';
+    genreBtn.setAttribute('aria-expanded', String(open));
+    genreBox.style.display = open ? '' : 'none';
+  });
+
+  clearBtn.addEventListener('click', () => {
+    filters.type = '';
+    filters.genres.clear();
+    update();
+  });
+
+  update();   // draw the filter buttons with their starting counts
 }());

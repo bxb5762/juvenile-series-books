@@ -66,7 +66,9 @@ For each series it records:
 | `file` | The page's path, e.g. `pages/series/slim-tyler.html` |
 | `type` | The `data-series-type` on the page's `<body>` tag, e.g. `girls-series` |
 | `genres` | The `data-genres` on the `<body>` tag as a list, leaving out `TBD` |
-| `books` | Each `.book-entry-title`, plus any `.aka-title` alternate titles |
+| `count` | The number of `.book-entry` items (books in the series) |
+| `years` | `[first, last]`: the earliest and latest year that starts a `.book-entry-meta` line, or `[]` if none |
+| `books` | Each `.book-entry-title` in series order, then any `.aka-title` alternate titles |
 | `publishers` | The parts after the year in each `.book-entry-meta` line (e.g. `1930 · Cupples & Leon`) |
 | `notes` | The text of `.notes-content`, cut to the first 300 characters |
 

@@ -9,7 +9,7 @@ Requires BeautifulSoup:  pip3 install beautifulsoup4
 Only pages linked from pages/complete-series-list.html are indexed, so search and
 the browse list always agree. Unlisted pages and broken list links are reported.
 Each record keeps the shape js/main.js expects:
-title, author, file, type, genres, books, publishers, notes.
+title, author, file, type, genres, count, years, books, publishers, notes.
 """
 import glob, json, os, re, sys
 from bs4 import BeautifulSoup
@@ -31,15 +31,22 @@ def record(path, root):
     s = BeautifulSoup(open(path, encoding='utf-8'), 'html.parser')
     author = clean(s.select_one('.series-author'))
     author = re.sub(r'^By\s+', '', author)
-    books, pubs = [], []
-    for e in s.select('.book-entry'):
+    books, akas, pubs, years = [], [], [], []
+    entries = s.select('.book-entry')
+    for e in entries:
         t = clean(e.select_one('.book-entry-title'))
         if t: books.append(t)
         for a in e.select('.aka-title'):
             a = clean(a)
-            if a and a not in books: books.append(a)
-        for p in publishers_from(clean(e.select_one('.book-entry-meta'))):
+            if a and a not in akas: akas.append(a)
+        meta = clean(e.select_one('.book-entry-meta'))
+        y = re.match(r'(\d{4})s?\b', meta)
+        if y: years.append(int(y.group(1)))
+        for p in publishers_from(meta):
             if p not in pubs: pubs.append(p)
+    # Book titles in series order first, then any alternate titles, so the
+    # first few entries are always the series' first books.
+    books += [a for a in akas if a not in books]
     notes = clean(s.select_one('.notes-content'))
     body = s.find('body') or {}
     genres = [g for g in body.get('data-genres', '').split() if g != 'TBD']
@@ -49,6 +56,8 @@ def record(path, root):
         'file': os.path.relpath(path, root).replace(os.sep, '/'),
         'type': body.get('data-series-type', ''),
         'genres': genres,
+        'count': len(entries),
+        'years': [min(years), max(years)] if years else [],
         'books': books,
         'publishers': pubs,
         'notes': notes[:NOTES_MAX],

@@ -74,16 +74,14 @@ _Last updated: 2026-12-19_
   twice (Bomba shows "Cupples & Leon" twice), probably from small spelling or
   spacing differences on the page. The rebuild tool could merge them.
 - [ ] **No "Did you mean…?" for typos.** "Stratemyer" finds nothing.
-- [ ] **Search isn't in the page address.** You can't bookmark or share a
-  search, and pressing Back from a result can lose it.
+- [ ] **Search and filters aren't in the page address.** You can't bookmark
+  or share a search or filter, and pressing Back from a result can lose them.
 - [ ] **Search box only on the home page.** Series pages and the complete list
   have none.
-- [ ] **Filter by tags.** The tags are in the search data and on the cards, but
-  you can't filter results by series type or genre yet.
 - [ ] **Notes are only partly searchable.** Only the first 300 characters of
   each page's notes go into the search index (`NOTES_MAX` in
   `tools/build-search-index.py`).
-- [ ] **The search file is large.** `js/search-index.js` is about 815 KB and
+- [ ] **The search file is large.** `js/search-index.js` is about 845 KB and
   loads with the home page. Watch it as the collection grows.
 
 ### Housekeeping
@@ -196,6 +194,18 @@ _Counted on 2026-12-19._
   one long line separated by dots.
 - [x] Fixed blank result cards: series that match a phrase only in their notes
   now show the notes excerpt.
+- [x] Added series-type filter buttons (All, Boys, Girls, Boys & Girls,
+  Family) and a "Genres" list to the home page. Picking several genres shows
+  series that have all of them. Each button shows how many series it would
+  give, and genres that would give none are greyed out. Filters also work with
+  an empty search box, to browse A–Z.
+- [x] Result cards always show a summary: the number of books and the years
+  ("6 books · 1912–1937"), and the series' first 3 books with "+ N more" when
+  no specific books matched (browsing by filter, or a match only in the notes
+  or publisher). The search data now includes `count` and `years`, and lists
+  book titles in series order before alternate titles.
+- [x] Fixed the year typo on `wilderness-mystery.html`: "The Diamond Cave
+  Mystery" was dated 1562, now 1962.
 
 ### 2026-12-19
 
