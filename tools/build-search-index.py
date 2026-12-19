@@ -9,7 +9,7 @@ Requires BeautifulSoup:  pip3 install beautifulsoup4
 Only pages linked from pages/complete-series-list.html are indexed, so search and
 the browse list always agree. Unlisted pages and broken list links are reported.
 Each record keeps the shape js/main.js expects:
-title, author, file, books, publishers, notes.
+title, author, file, type, genres, books, publishers, notes.
 """
 import glob, json, os, re, sys
 from bs4 import BeautifulSoup
@@ -41,10 +41,14 @@ def record(path, root):
         for p in publishers_from(clean(e.select_one('.book-entry-meta'))):
             if p not in pubs: pubs.append(p)
     notes = clean(s.select_one('.notes-content'))
+    body = s.find('body') or {}
+    genres = [g for g in body.get('data-genres', '').split() if g != 'TBD']
     return {
         'title': clean(s.select_one('.series-hero h1')),
         'author': author,
         'file': os.path.relpath(path, root).replace(os.sep, '/'),
+        'type': body.get('data-series-type', ''),
+        'genres': genres,
         'books': books,
         'publishers': pubs,
         'notes': notes[:NOTES_MAX],

@@ -121,14 +121,125 @@
   margin-bottom: .5rem;
 }
 
-.result-card-books {
+/* Matching book titles: one per line, each with a small marker */
+.result-card-books,
+.snippet-books {
+  list-style: none;
   font-size: .78rem;
   color: var(--text-muted);
   font-style: italic;
   line-height: 1.4;
+}
+
+.result-card-books {
   border-top: 1px solid var(--border);
   padding-top: .5rem;
   margin-top: .5rem;
+}
+
+.result-card-books li,
+.snippet-books li {
+  position: relative;
+  padding-left: .8rem;
+}
+.result-card-books li + li,
+.snippet-books li + li {
+  margin-top: .25rem;
+}
+.result-card-books li::before,
+.snippet-books li::before {
+  content: "›";
+  position: absolute;
+  left: 0;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.snippet-books { margin-top: .2rem; }
+
+/* Series type and genre labels on a result card */
+.result-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-bottom: .5rem;
+}
+
+.tag {
+  font-size: .68rem;
+  line-height: 1.5;
+  padding: 0 .45rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  background: var(--bg);
+  white-space: nowrap;
+}
+
+.tag-type {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #fef3c7;
+  font-weight: 600;
+}
+
+/* "Why it matched" excerpt, when the match isn't in the title or books shown */
+.result-card-snippet {
+  font-size: .78rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+  border-top: 1px solid var(--border);
+  padding-top: .5rem;
+  margin-top: .5rem;
+}
+
+.snippet-label {
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Line between phrase matches and other matches; spans the whole grid row */
+.results-divider {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin: 1rem 0 .25rem;
+  font-size: .75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+}
+.results-divider::before,
+.results-divider::after {
+  content: "";
+  flex: 1;
+  border-top: 1px solid var(--border);
+}
+
+/* "Show more" button under the results */
+.show-more-wrap {
+  text-align: center;
+  margin-top: 1.5rem;
+}
+
+.show-more {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  padding: .6rem 1.4rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--accent);
+  cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.show-more:hover,
+.show-more:focus-visible {
+  background: var(--accent);
+  color: #fff;
 }
 
 .no-results {

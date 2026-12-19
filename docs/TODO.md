@@ -40,6 +40,9 @@ _Last updated: 2026-12-19_
 
 ### Content to fill in
 
+- [ ] **Melody Lane author looks wrong.** `melody-lane-mystery-stories.html`
+  lists the author as "Lilian Garis Grosset". "Grosset" is probably the
+  publisher (Grosset & Dunlap) added by mistake.
 - [ ] **`mystery-and-adventure-burt.html` has a visible note.** Its notes begin
   "FIX - What was the original series name and publisher." Find the answer,
   then remove the note.
@@ -57,21 +60,30 @@ _Last updated: 2026-12-19_
 
 ### Search
 
-- [ ] **"Show more" for long result lists.** Only the first 60 results are
-  shown, even when the count says more were found.
-- [ ] **Results don't say why they matched.** If the match is in the notes or a
-  publisher, the card doesn't show it. Cards don't show the tags either.
+- [ ] **Exact phrase with quotes (optional).** Typing `"tom s"` in quotes
+  could show only the phrase matches and hide the "Other series" group.
+- [ ] **Noisy highlighting of one-letter words.** Below the "Other series with
+  all these words" divider, a one-letter search word like the "s" in "tom s"
+  highlights every word starting with S ("Tom Fairfield's **Schooldays**…
+  **Sea**… **Silver** **Star**"). Consider not highlighting one-letter words
+  in that group.
+- [ ] **"tom s" also matches "Tom's".** Apostrophes are ignored, so "Uncle
+  Tom's Cabin" counts as a phrase match for "tom s". It ranks below the real
+  Tom S… series.
+- [ ] **Duplicate publishers on cards.** Some series list the same publisher
+  twice (Bomba shows "Cupples & Leon" twice), probably from small spelling or
+  spacing differences on the page. The rebuild tool could merge them.
 - [ ] **No "Did you mean…?" for typos.** "Stratemyer" finds nothing.
 - [ ] **Search isn't in the page address.** You can't bookmark or share a
   search, and pressing Back from a result can lose it.
 - [ ] **Search box only on the home page.** Series pages and the complete list
   have none.
-- [ ] **Search ignores the tags.** You can't search or filter by series type or
-  genre.
+- [ ] **Filter by tags.** The tags are in the search data and on the cards, but
+  you can't filter results by series type or genre yet.
 - [ ] **Notes are only partly searchable.** Only the first 300 characters of
   each page's notes go into the search index (`NOTES_MAX` in
   `tools/build-search-index.py`).
-- [ ] **The search file is large.** `js/search-index.js` is about 770 KB and
+- [ ] **The search file is large.** `js/search-index.js` is about 815 KB and
   loads with the home page. Watch it as the collection grows.
 
 ### Housekeeping
@@ -171,6 +183,19 @@ _Counted on 2026-12-19._
   "The" or "A".
 - [x] Moved the search logic into `js/search.js`, separate from the page code
   in `js/main.js`.
+- [x] Added a "Show more" button: results come in batches of 60, and the count
+  reads "Showing 60 of 188 series".
+- [x] Result cards show why they matched: a publisher, another book title or a
+  short excerpt from the notes, when the title and books shown don't explain it.
+- [x] Result cards show the series type and genres. The search data now
+  includes `type` and `genres`.
+- [x] Searches of two or more words list phrase matches first (the words
+  together, in order, with the last word unfinished: "tom s" = "Tom S..."),
+  then "Other series with all these words" below a divider.
+- [x] Matching book titles on result cards are listed one per line instead of
+  one long line separated by dots.
+- [x] Fixed blank result cards: series that match a phrase only in their notes
+  now show the notes excerpt.
 
 ### 2026-12-19
 

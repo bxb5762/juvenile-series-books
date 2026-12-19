@@ -24,7 +24,7 @@ After any change that affects what search should find:
 - adding, removing, or renaming a series page
 - adding or removing an entry in `pages/complete-series-list.html`
 - editing a series page's title, author, book titles, alternate titles,
-  publishers, or notes
+  publishers, notes, series type or genres
 
 The search index is not updated automatically. Until you run this, search will
 show the old data.
@@ -64,6 +64,8 @@ For each series it records:
 | `title` | The page's `<h1>` inside `.series-hero` |
 | `author` | `.series-author`, with the leading "By " removed |
 | `file` | The page's path, e.g. `pages/series/slim-tyler.html` |
+| `type` | The `data-series-type` on the page's `<body>` tag, e.g. `girls-series` |
+| `genres` | The `data-genres` on the `<body>` tag as a list, leaving out `TBD` |
 | `books` | Each `.book-entry-title`, plus any `.aka-title` alternate titles |
 | `publishers` | The parts after the year in each `.book-entry-meta` line (e.g. `1930 · Cupples & Leon`) |
 | `notes` | The text of `.notes-content`, cut to the first 300 characters |
