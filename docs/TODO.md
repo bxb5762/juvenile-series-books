@@ -64,12 +64,6 @@ _Last updated: 2026-12-19_
   (about 140 KB as sent by a web server, which compresses it) and loads with
   the home page; `js/search-notes.js` is about 790 KB and loads in the
   background. Check them as the collection grows.
-- [ ] **Publisher names with and without "Co.".** Left as they are, since the
-  firms may have used both: "Lothrop, Lee & Shepard" / "Lothrop, Lee &
-  Shepard Co.", "Whitman Publishing" / "Whitman Publishing Co.", "World
-  Syndicate Publishing" / "... Co.", "Hearst's International Library" /
-  "... Co.". Whitman Authorized Edition numbers are written two ways: "#2300"
-  and "[2303]".
 
 ### Housekeeping
 
@@ -222,6 +216,13 @@ _Counted on 2026-12-19._
   "Grosset * Dunlap", "alfield" and others). "Grosset & Leon" became
   "Cupples & Leon" on `bomba.html` and "Grosset & Dunlap" on
   `boys-of-columbia-high.html`.
+- [x] Decided to keep publisher names with and without "Co." as they are
+  ("Lothrop, Lee & Shepard" / "Lothrop, Lee & Shepard Co.", "Whitman
+  Publishing" / "Whitman Publishing Co.", "World Syndicate Publishing" /
+  "... Co.", "Hearst's International Library" / "... Co."), since the firms
+  may have used both names.
+- [x] Whitman Authorized Edition numbers all written as "#2300" (the eight
+  "[2303]"-style numbers on `gene-autry.html` changed).
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).
