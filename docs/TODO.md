@@ -23,10 +23,11 @@ _Last updated: 2026-12-19_
 
 ### Needs a decision
 
-- [ ] **`pat-collins-series.html` is an unfilled template.** The title, author
-  and books are still `TITLE`, `AUTHOR` and `BOOK_1` to `BOOK_4`, but the page
-  is in the series list and in search. Fill it in, take it off the list until
-  it's ready, or delete it. It also has no tags.
+- [ ] **Two Jack Harkaway pages have the same title.** `jack-harkaway-library.html`
+  (24 books) and `jack-harkaway-series.html` (15 books) are both titled "Jack
+  Harkaway Series — Bracebridge Hemyng". Both are kept for now. Review whether
+  they're different editions or publishers, and give them distinct titles
+  (Google treats pages with identical titles as possible duplicates).
 - [ ] **`frontier-series.html` may be a mistaken copy.** Its heading and notes
   say "Flag Of Freedom Series", but its books are the Flag and Frontier titles.
   Compare it with `flag-and-frontier.html` and `flag-of-freedom.html`.
@@ -46,12 +47,12 @@ _Last updated: 2026-12-19_
 - [ ] **`mystery-and-adventure-burt.html` has a visible note.** Its notes begin
   "FIX - What was the original series name and publisher." Find the answer,
   then remove the note.
-- [ ] **Goodreads links (31 pages).** These links are commented out until the
+- [ ] **Goodreads links (30 pages).** These links are commented out until the
   real URLs are known. To restore one, put in the URL and delete the
   `<!--` and `-->` around it. See [Hidden Goodreads links](#hidden-goodreads-links).
-- [ ] **Series overviews (14 pages).** These say "Series Overview Needed..."
+- [ ] **Series overviews (13 pages).** These say "Series Overview Needed..."
   instead of notes. See [Series overview needed](#series-overview-needed).
-- [ ] **Book summaries (319 pages).** These have no summary under any book.
+- [ ] **Book summaries (318 pages).** These have no summary under any book.
   See [No book summaries](#no-book-summaries).
 - [ ] **Genres marked `TBD` (114 pages).** See [Genres marked TBD](#genres-marked-tbd).
 - [ ] **Spot-check the tags added on 2026-12-19.** Claude chose the series
@@ -92,7 +93,8 @@ missing summary, are under [Missing information](#missing-information).
 
 | File | Problem |
 |------|---------|
-| `pages/series/pat-collins-series.html` | Unfilled template, no tags |
+| `pages/series/jack-harkaway-library.html` | Same title as `jack-harkaway-series.html` |
+| `pages/series/jack-harkaway-series.html` | Same title as `jack-harkaway-library.html` |
 | `pages/series/frontier-series.html` | Heading and notes may belong to a different series |
 | `pages/series/mystery-and-adventure-burt.html` | Visible "FIX" note in the notes |
 | `pages/series/terry-and-the-pirates.html` | Series type may be wrong |
@@ -105,26 +107,26 @@ _Counted on 2026-12-19._
 
 | What's missing | Pages |
 |----------------|-------|
-| Goodreads link (hidden `FIX` link) | 31 |
-| Series overview ("Series Overview Needed...") | 14 |
+| Goodreads link (hidden `FIX` link) | 30 |
+| Series overview ("Series Overview Needed...") | 13 |
 | Genres (`TBD`) | 114 |
-| Book summaries (no `book-entry-blurb`) | 319 |
+| Book summaries (no `book-entry-blurb`) | 318 |
 
 ### Hidden Goodreads links
 
 <details>
-<summary>Pages (31 pages)</summary>
+<summary>Pages (30 pages)</summary>
 
-`alvin-fernald`, `bob-knight`, `boys-adventure-series-whitman`, `boys-book-of`, `brad-forrest-adventure`, `camp-and-trail`, `chicken-little-jane`, `eagle-lake`, `frank-and-andy`, `frontierboys`, `gmans-son`, `jack-heaton-series`, `jack-straw`, `little-woodcrafters`, `log-cabin-to-white-house`, `motion-picture-comrades`, `motor-boys-series`, `moving-picture-boys-appleton`, `ned-beals-series`, `noank-series`, `pacific-series`, `pat-collins-series`, `prue-series`, `radio-boys-duffield`, `red-gilbert`, `roger-baxter`, `skylarking-comrades`, `uncle-sam`, `united-states-midshipman`, `white-ribbon-boys`, `whitman-2300`
+`alvin-fernald`, `bob-knight`, `boys-adventure-series-whitman`, `boys-book-of`, `brad-forrest-adventure`, `camp-and-trail`, `chicken-little-jane`, `eagle-lake`, `frank-and-andy`, `frontierboys`, `gmans-son`, `jack-heaton-series`, `jack-straw`, `little-woodcrafters`, `log-cabin-to-white-house`, `motion-picture-comrades`, `motor-boys-series`, `moving-picture-boys-appleton`, `ned-beals-series`, `noank-series`, `pacific-series`, `prue-series`, `radio-boys-duffield`, `red-gilbert`, `roger-baxter`, `skylarking-comrades`, `uncle-sam`, `united-states-midshipman`, `white-ribbon-boys`, `whitman-2300`
 
 </details>
 
 ### Series overview needed
 
 <details>
-<summary>Pages (14 pages)</summary>
+<summary>Pages (13 pages)</summary>
 
-`boy-scouts-lerrigo`, `highwood-series`, `hillsfield-series`, `jim-ellis-series`, `joyce-and-the-secret-squadron`, `kidnapped-campers`, `mace-donegan-series`, `margery-morris-series`, `pat-collins-series`, `princesspolly`, `rival-campers`, `walt-henley`, `western-and-adventure`, `whitman-2300`
+`boy-scouts-lerrigo`, `highwood-series`, `hillsfield-series`, `jim-ellis-series`, `joyce-and-the-secret-squadron`, `kidnapped-campers`, `mace-donegan-series`, `margery-morris-series`, `princesspolly`, `rival-campers`, `walt-henley`, `western-and-adventure`, `whitman-2300`
 
 </details>
 
@@ -140,9 +142,9 @@ _Counted on 2026-12-19._
 ### No book summaries
 
 <details>
-<summary>Pages (319 pages)</summary>
+<summary>Pages (318 pages)</summary>
 
-`alger-series-street-smith`, `all-american-sports`, `altemus-little-men-and-women`, `american-history-makers`, `auto-boys`, `basketball`, `ben-and-bentie`, `big-league`, `bill-brown`, `billabong`, `bird-boys`, `bob-hanson`, `bonita-granville`, `bound-to-win-donohue`, `bound-to-win-ellis`, `bound-to-win-stratemeyer`, `bound-to-win-street-and-smith`, `bowc-club`, `boy-allies-of-the-army`, `boy-globe-trotters`, `boy-scout-books-shaler`, `boy-scout-durston-1921`, `boy-scout-durston-1927`, `boy-scout-eaton`, `boy-scout-explorers`, `boy-scout-griggs`, `boy-scout-lee`, `boy-scout-life`, `boy-scout-ralphson`, `boy-scout-sherman`, `boy-scout-victor`, `boy-scouts-blaine`, `boy-scouts-durston-1921`, `boy-scouts-durston-maitland`, `boy-scouts-fletcher`, `boy-scouts-lerrigo`, `boy-scouts-otis-sabin`, `boy-spies`, `boy-travellers`, `boys-adventure-series-saalfield`, `boys-big-game`, `boys-book-of`, `boys-of-liberty-street-and-smith`, `boys-own-library-street-and-smith`, `boys-pioneer`, `boys-story-of-the-army`, `braden-series`, `brains-benton-morgan`, `brains-benton-verral`, `brave-and-bold-street-and-smith`, `brenda-starr`, `bright-and-bold`, `brooklyn-dodgers-series`, `brother-and-sister`, `buck-jones`, `buddy-books-for-boys`, `buddy-books-garis`, `buffalo-bill`, `bungalow-boys`, `bunny-brown-and-his-sister-sue`, `camp-and-canoe`, `camp-brady`, `camp-fire-boys-hoover`, `camp-fire-girls-frey`, `camp-fire-girls-lowe`, `camp-fire-girls-sanderson`, `camp-fire-girls-stewart`, `camp-fire-girls-vandercook`, `campbell-family`, `canoe-and-campfire`, `captain-becky`, `career-stories-for-girls`, `carter-girls`, `catamount-camp`, `channery-series`, `cheltham-series`, `chester-boys`, `chicken-little-jane`, `cinda-hollister`, `circus-boys`, `civil-war-altsheler`, `clint-webb`, `cloud-patrol`, `colonial-stratemeyer`, `colonial-tomlinson`, `connie-blair`, `connie-morgan`, `conquest-of-the-us`, `cooper-lake`, `corner-house-girls`, `cricket-series`, `curlytops-series`, `dan-carter-books`, `dandelion-cottage`, `danny-dunn`, `dare-boys`, `darewell-chums`, `dave-darrin-hancock`, `dave-dashaway`, `dave-fearless`, `dave-porter`, `david-series`, `deep-sea-hunters`, `deep-sea-series`, `dick-and-daisy`, `dick-and-dolly`, `dick-hamilton`, `dick-kent`, `dick-tracy`, `dick-travers`, `dig-allen`, `doctors-little-girl`, `don-hale`, `don-winslow`, `donna-parker`, `dorothy-dainty`, `dorothy-dale`, `dorothy-dixon`, `dot-and-dash`, `dotty-dimple`, `dreadnought-boys`, `dria-meredith`, `eagle-lake`, `eagle-scout`, `eddie-wilson`, `elizabeth-ann`, `elm-island`, `encyclopedia-brown`, `ethel-morton`, `ethridge-acres`, `every-boys-library-bsa`, `every-boys-mystery-series`, `exploration-series`, `fairview-boys`, `faith-palmer`, `felicia-series`, `ferry-hill`, `fighters-for-freedom`, `fighting-for-the-flag`, `five-boys`, `five-chums`, `five-little-peppers`, `five-little-starrs`, `five-yard-fuller`, `flag-and-frontier`, `flaxie-frizzle`, `flyaways-series`, `flying-boys`, `flying-machine-boys`, `flying-stories`, `football-eleven`, `foreign-adventure`, `forest-and-prairie`, `forest-friends`, `fortune-hunters`, `four-corners`, `frank-allen`, `frank-and-andy`, `frank-merriwell`, `franklin-high`, `freddy-carr`, `french-and-indian-war`, `friendly-animal`, `friendly-terrace`, `frontier-series`, `frontierboys`, `fun-loving-gang`, `garry-grayson`, `gasoline-alley`, `gene-autry`, `gh-college-girls`, `gh-high-school-girls`, `gh-overland-riders`, `gh-overseas`, `ginger-rogers`, `ginny-gordon`, `girl-chums-burt`, `girl-comrades`, `girl-scout-country-life`, `girl-scouts-lavell`, `girl-scouts-mystery`, `girl-scouts-vandercook`, `girls-of-central-high`, `glen-hazard-books`, `gmans-son`, `gmen-series`, `golden-boy-palmer`, `golden-boys-wyman`, `goldsmith-girls-series`, `grandpas-little-girls`, `great-american-industries-stratemeyer`, `great-american-industries-weir`, `great-brain`, `great-grandmothers-girls`, `great-indian-chiefs`, `great-mcgoniggle`, `great-river`, `great-west-altsheler`, `great-west-sabin`, `greenacres-series`, `greycliffe-girls`, `gridiron-series`, `gypsy-breynton`, `hank-winton-series`, `hardy-boys-original`, `headline-books-for-girls`, `helen-grant-series`, `helping-hand`, `henley-schoolboys`, `herb-kent-series`, `herbert-series`, `hester-series`, `hickory-ridge-boy-scouts`, `high-benton`, `highwood-series`, `hildegarde-series`, `hillsfield-series`, `hillton-series`, `hilltop-boys`, `historical-tales-series`, `hockey-series`, `home-run-series`, `homer-price`, `honey-bunch`, `hot-off-the-gridiron`, `hunniwellboys`, `hurricane-kids-series`, `indian-series`, `iron-boys`, `island-boys-series`, `island-series`, `ivy-hall`, `jack-armstrong`, `jack-books`, `jack-hall`, `jack-harkaway-library`, `jack-harkaway-series`, `jack-hazard-series`, `jack-heaton-series`, `jack-hildreth-series`, `jack-race`, `jack-ranger`, `jane-stuart-series`, `janice-day-series`, `jean-craig-series`, `jean-mary-series`, `jeanne-series`, `jerry-jake-series`, `jim-ellis-series`, `jim-spurling-series`, `jimmy-kirkland-series`, `joe-strong-series`, `john-payne-series`, `jordon-family`, `joseph-hale-series`, `josephine-lawrence-stories`, `joyce-and-the-secret-squadron`, `joyce-payton-series`, `judy-garland-series`, `kathies-stories-for-young-people`, `kid-from-tomkinsville`, `kiddie-wonder`, `knockabout-club`, `labrador-wilds-series`, `lilian-garis-books`, `little-maid-series`, `little-orphan-annie`, `lucky-series`, `lure-of-the-north-books`, `mace-donegan-series`, `margery-morris-series`, `mark-and-bud-champion-mysteries`, `mary-lee`, `missionary-adventure-series`, `motor-matt`, `movie-boys-series-appleton`, `mystery-and-adventure-burt`, `mystery-and-adventure-saalfield`, `mystery-series-ware`, `nancy-drew-case-files`, `nancy-drew-original`, `navy-boys-otis`, `newspaper-boys-series`, `northland-series`, `northwest-series`, `our-own-land`, `pat-collins-series`, `peggy-stewart-series`, `plupy-stories`, `polly-the-powers-model`, `princesspolly`, `radio-boys-duffield`, `railroad-series-stevenson`, `roy-rogers`, `sherburne`, `shirley-temple`, `smilin-jack`, `somewhere-series`, `st-timothys`, `stars-and-stripes-over-there`, `steve-knight-flying-stories`, `stratemeyer-popular-series`, `submarine-boys`, `sunny-boy`, `ted-marsh`, `tom-cardiff`, `tom-hunter`, `tommy-rockford`, `two-little-fellows`, `uncle-sams-army-boys`, `venture-boys`, `walt-henley`, `western-and-adventure`, `whitman-1500`, `whitman-2300`, `winner-series`, `young-birdmen`, `young-heroes-library`, `young-heroes-of-our-navy`
+`alger-series-street-smith`, `all-american-sports`, `altemus-little-men-and-women`, `american-history-makers`, `auto-boys`, `basketball`, `ben-and-bentie`, `big-league`, `bill-brown`, `billabong`, `bird-boys`, `bob-hanson`, `bonita-granville`, `bound-to-win-donohue`, `bound-to-win-ellis`, `bound-to-win-stratemeyer`, `bound-to-win-street-and-smith`, `bowc-club`, `boy-allies-of-the-army`, `boy-globe-trotters`, `boy-scout-books-shaler`, `boy-scout-durston-1921`, `boy-scout-durston-1927`, `boy-scout-eaton`, `boy-scout-explorers`, `boy-scout-griggs`, `boy-scout-lee`, `boy-scout-life`, `boy-scout-ralphson`, `boy-scout-sherman`, `boy-scout-victor`, `boy-scouts-blaine`, `boy-scouts-durston-1921`, `boy-scouts-durston-maitland`, `boy-scouts-fletcher`, `boy-scouts-lerrigo`, `boy-scouts-otis-sabin`, `boy-spies`, `boy-travellers`, `boys-adventure-series-saalfield`, `boys-big-game`, `boys-book-of`, `boys-of-liberty-street-and-smith`, `boys-own-library-street-and-smith`, `boys-pioneer`, `boys-story-of-the-army`, `braden-series`, `brains-benton-morgan`, `brains-benton-verral`, `brave-and-bold-street-and-smith`, `brenda-starr`, `bright-and-bold`, `brooklyn-dodgers-series`, `brother-and-sister`, `buck-jones`, `buddy-books-for-boys`, `buddy-books-garis`, `buffalo-bill`, `bungalow-boys`, `bunny-brown-and-his-sister-sue`, `camp-and-canoe`, `camp-brady`, `camp-fire-boys-hoover`, `camp-fire-girls-frey`, `camp-fire-girls-lowe`, `camp-fire-girls-sanderson`, `camp-fire-girls-stewart`, `camp-fire-girls-vandercook`, `campbell-family`, `canoe-and-campfire`, `captain-becky`, `career-stories-for-girls`, `carter-girls`, `catamount-camp`, `channery-series`, `cheltham-series`, `chester-boys`, `chicken-little-jane`, `cinda-hollister`, `circus-boys`, `civil-war-altsheler`, `clint-webb`, `cloud-patrol`, `colonial-stratemeyer`, `colonial-tomlinson`, `connie-blair`, `connie-morgan`, `conquest-of-the-us`, `cooper-lake`, `corner-house-girls`, `cricket-series`, `curlytops-series`, `dan-carter-books`, `dandelion-cottage`, `danny-dunn`, `dare-boys`, `darewell-chums`, `dave-darrin-hancock`, `dave-dashaway`, `dave-fearless`, `dave-porter`, `david-series`, `deep-sea-hunters`, `deep-sea-series`, `dick-and-daisy`, `dick-and-dolly`, `dick-hamilton`, `dick-kent`, `dick-tracy`, `dick-travers`, `dig-allen`, `doctors-little-girl`, `don-hale`, `don-winslow`, `donna-parker`, `dorothy-dainty`, `dorothy-dale`, `dorothy-dixon`, `dot-and-dash`, `dotty-dimple`, `dreadnought-boys`, `dria-meredith`, `eagle-lake`, `eagle-scout`, `eddie-wilson`, `elizabeth-ann`, `elm-island`, `encyclopedia-brown`, `ethel-morton`, `ethridge-acres`, `every-boys-library-bsa`, `every-boys-mystery-series`, `exploration-series`, `fairview-boys`, `faith-palmer`, `felicia-series`, `ferry-hill`, `fighters-for-freedom`, `fighting-for-the-flag`, `five-boys`, `five-chums`, `five-little-peppers`, `five-little-starrs`, `five-yard-fuller`, `flag-and-frontier`, `flaxie-frizzle`, `flyaways-series`, `flying-boys`, `flying-machine-boys`, `flying-stories`, `football-eleven`, `foreign-adventure`, `forest-and-prairie`, `forest-friends`, `fortune-hunters`, `four-corners`, `frank-allen`, `frank-and-andy`, `frank-merriwell`, `franklin-high`, `freddy-carr`, `french-and-indian-war`, `friendly-animal`, `friendly-terrace`, `frontier-series`, `frontierboys`, `fun-loving-gang`, `garry-grayson`, `gasoline-alley`, `gene-autry`, `gh-college-girls`, `gh-high-school-girls`, `gh-overland-riders`, `gh-overseas`, `ginger-rogers`, `ginny-gordon`, `girl-chums-burt`, `girl-comrades`, `girl-scout-country-life`, `girl-scouts-lavell`, `girl-scouts-mystery`, `girl-scouts-vandercook`, `girls-of-central-high`, `glen-hazard-books`, `gmans-son`, `gmen-series`, `golden-boy-palmer`, `golden-boys-wyman`, `goldsmith-girls-series`, `grandpas-little-girls`, `great-american-industries-stratemeyer`, `great-american-industries-weir`, `great-brain`, `great-grandmothers-girls`, `great-indian-chiefs`, `great-mcgoniggle`, `great-river`, `great-west-altsheler`, `great-west-sabin`, `greenacres-series`, `greycliffe-girls`, `gridiron-series`, `gypsy-breynton`, `hank-winton-series`, `hardy-boys-original`, `headline-books-for-girls`, `helen-grant-series`, `helping-hand`, `henley-schoolboys`, `herb-kent-series`, `herbert-series`, `hester-series`, `hickory-ridge-boy-scouts`, `high-benton`, `highwood-series`, `hildegarde-series`, `hillsfield-series`, `hillton-series`, `hilltop-boys`, `historical-tales-series`, `hockey-series`, `home-run-series`, `homer-price`, `honey-bunch`, `hot-off-the-gridiron`, `hunniwellboys`, `hurricane-kids-series`, `indian-series`, `iron-boys`, `island-boys-series`, `island-series`, `ivy-hall`, `jack-armstrong`, `jack-books`, `jack-hall`, `jack-harkaway-library`, `jack-harkaway-series`, `jack-hazard-series`, `jack-heaton-series`, `jack-hildreth-series`, `jack-race`, `jack-ranger`, `jane-stuart-series`, `janice-day-series`, `jean-craig-series`, `jean-mary-series`, `jeanne-series`, `jerry-jake-series`, `jim-ellis-series`, `jim-spurling-series`, `jimmy-kirkland-series`, `joe-strong-series`, `john-payne-series`, `jordon-family`, `joseph-hale-series`, `josephine-lawrence-stories`, `joyce-and-the-secret-squadron`, `joyce-payton-series`, `judy-garland-series`, `kathies-stories-for-young-people`, `kid-from-tomkinsville`, `kiddie-wonder`, `knockabout-club`, `labrador-wilds-series`, `lilian-garis-books`, `little-maid-series`, `little-orphan-annie`, `lucky-series`, `lure-of-the-north-books`, `mace-donegan-series`, `margery-morris-series`, `mark-and-bud-champion-mysteries`, `mary-lee`, `missionary-adventure-series`, `motor-matt`, `movie-boys-series-appleton`, `mystery-and-adventure-burt`, `mystery-and-adventure-saalfield`, `mystery-series-ware`, `nancy-drew-case-files`, `nancy-drew-original`, `navy-boys-otis`, `newspaper-boys-series`, `northland-series`, `northwest-series`, `our-own-land`, `peggy-stewart-series`, `plupy-stories`, `polly-the-powers-model`, `princesspolly`, `radio-boys-duffield`, `railroad-series-stevenson`, `roy-rogers`, `sherburne`, `shirley-temple`, `smilin-jack`, `somewhere-series`, `st-timothys`, `stars-and-stripes-over-there`, `steve-knight-flying-stories`, `stratemeyer-popular-series`, `submarine-boys`, `sunny-boy`, `ted-marsh`, `tom-cardiff`, `tom-hunter`, `tommy-rockford`, `two-little-fellows`, `uncle-sams-army-boys`, `venture-boys`, `walt-henley`, `western-and-adventure`, `whitman-1500`, `whitman-2300`, `winner-series`, `young-birdmen`, `young-heroes-library`, `young-heroes-of-our-navy`
 
 </details>
 
@@ -235,6 +237,10 @@ _Counted on 2026-12-19._
   the top.
 - [x] A–Z order ignores leading punctuation: `The "Little Girl" Series` files
   under L, `(Harper's) Camp Life` under H.
+- [x] Deleted `pat-collins-series.html` (an unfilled template: `TITLE`,
+  `AUTHOR`, `BOOK_1`…) and took it off the complete list (now 951 series).
+- [x] Removed "illustrators" from the home page description; the site doesn't
+  cover illustrators.
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).
