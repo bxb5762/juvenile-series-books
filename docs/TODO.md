@@ -223,6 +223,15 @@ _Counted on 2026-12-19._
   may have used both names.
 - [x] Whitman Authorized Edition numbers all written as "#2300" (the eight
   "[2303]"-style numbers on `gene-autry.html` changed).
+- [x] New home page layout ("Search, then browse"): the search box, then a
+  "Browse the collection" section with series-type cards (with counts), the
+  14 most-used genres and an A–Z card. The filter buttons appear once there
+  are results. Removed the repeated "browse the complete series list" links
+  and the "Enter a search term above" sentence.
+- [x] Header link renamed "Browse All Series" → "All Series A–Z" on every page
+  (the `TEMP.html` / `_TEMP.html` templates still say "Browse All Series").
+- [x] A–Z order ignores leading punctuation: `The "Little Girl" Series` files
+  under L, `(Harper's) Camp Life` under H.
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).

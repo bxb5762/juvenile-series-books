@@ -314,6 +314,26 @@
     update();
   });
 
+  /* ---------- "Browse the collection" (shown before a search) ---------- */
+
+  // Series counts on the type cards, and the most-used genres as links.
+  document.querySelectorAll('[data-count-type]').forEach(el => {
+    const t = el.dataset.countType;
+    el.textContent = `${SEARCH_INDEX.filter(i => i.type === t).length} series`;
+  });
+  const countAll = $('count-all');
+  if (countAll) countAll.textContent = `${SEARCH_INDEX.length} series`;
+  const tiles = $('genre-tiles');
+  if (tiles) {
+    const counts = {};
+    SEARCH_INDEX.forEach(i => (i.genres || []).forEach(g => { counts[g] = (counts[g] || 0) + 1; }));
+    tiles.innerHTML = Object.keys(counts)
+      .sort((a, b) => counts[b] - counts[a])
+      .slice(0, 14)
+      .map(g => `<a href="?genres=${g}">${S.escHtml(genreLabel(g))} <span>${counts[g]}</span></a>`)
+      .join('');
+  }
+
   readUrl();  // a search from the page address, a bookmark, or Back
   update();   // draw the filter buttons with their starting counts
 

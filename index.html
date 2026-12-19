@@ -12,23 +12,22 @@
   <header class="site-header">
     <a class="site-title" href="index.html">Juvenile Series Books</a>
     <nav class="site-nav">
-      <a href="pages/complete-series-list.html">Browse All Series</a>
+      <a href="pages/complete-series-list.html">All Series A–Z</a>
     </nav>
   </header>
 
   <div class="hero">
     <h1>Juvenile Series Books</h1>
-    <p>Search and browse American girls’ and boys’ series books from 1880–1960.</p>
+    <p class="tagline">American girls’ and boys’ series books, 1880–1960.</p>
     <div class="search-wrap">
       <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
       </svg>
       <input id="search-input" class="search-input" type="search"
-             placeholder="Search by title, author, publisher…"
-             autocomplete="off" autofocus>
+             placeholder="Search titles, authors, publishers and notes"
+             aria-label="Search series" autocomplete="off" autofocus>
     </div>
-    <p class="browse-hint">or <a href="pages/complete-series-list.html">browse the complete series list →</a></p>
   </div>
 
   <div id="results-area" class="container">
@@ -42,8 +41,18 @@
       </div>
       <div id="genre-panel" class="genre-panel" role="group" aria-label="Genres" style="display:none"></div>
     </div>
-    <div id="empty-state" class="empty-state">
-      <p>Enter a search term above, pick a series type or genre, or <a href="pages/complete-series-list.html">browse all series alphabetically</a>.</p>
+    <div id="empty-state" class="empty-state browse">
+      <h2>Browse the collection</h2>
+      <p class="sub" id="browse-total">Every series, by who it was written for, by genre, or A–Z.</p>
+      <div class="type-cards">
+        <a class="type-card" href="?type=boys-series"><strong>Boys</strong><span data-count-type="boys-series"></span></a>
+        <a class="type-card" href="?type=girls-series"><strong>Girls</strong><span data-count-type="girls-series"></span></a>
+        <a class="type-card" href="?type=mixed-series"><strong>Boys &amp; Girls</strong><span data-count-type="mixed-series"></span></a>
+        <a class="type-card" href="?type=family-series"><strong>Family</strong><span data-count-type="family-series"></span></a>
+        <a class="type-card az" href="pages/complete-series-list.html"><strong>All series A–Z</strong><span id="count-all"></span></a>
+      </div>
+      <h3>Popular genres</h3>
+      <div class="genre-tiles" id="genre-tiles"></div>
     </div>
     <div id="results-meta" class="results-meta" style="display:none">
       <span id="results-count"></span>

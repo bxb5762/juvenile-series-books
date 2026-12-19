@@ -61,13 +61,6 @@
   pointer-events: none;
 }
 
-.browse-hint {
-  color: #a8a29e;
-  font-size: .875rem;
-  margin-top: .75rem;
-}
-.browse-hint a { color: #d6d3d1; }
-.browse-hint a:hover { color: #fff; }
 
 /* ─── Search filters (series type and genres) ─────────────────── */
 .filters {
@@ -676,3 +669,45 @@ mark {
   cursor: pointer;
 }
 .did-you-mean .suggestion:hover { color: var(--link-hover); }
+
+/* ─── Home page: "Browse the collection" (shown before a search) ─── */
+.hero { padding-bottom: 2.75rem; }
+.hero p.tagline { margin-bottom: 1.75rem; }
+
+/* Hide the filter bar until there are results (while "Browse" shows). */
+#results-area:has(#empty-state:not([style*="none"])) #filters { display: none; }
+
+.browse { text-align: left; padding: 2.25rem 0 1rem; }
+.browse h2 {
+  font-family: 'Lora', Georgia, serif; font-size: 1.35rem;
+  color: var(--text); margin-bottom: .3rem;
+}
+.browse .sub { color: var(--text-muted); margin-bottom: 1.25rem; font-size: .95rem; }
+.browse h3 {
+  font-size: .7rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-muted); margin: 1.75rem 0 .75rem;
+}
+.type-cards {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1rem;
+}
+.type-card {
+  display: block; text-decoration: none; color: var(--text);
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: 1.1rem 1.2rem; transition: border-color .12s, transform .12s;
+}
+.type-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+.type-card strong {
+  display: block; font-family: 'Lora', Georgia, serif;
+  font-size: 1.1rem; color: var(--accent); margin-bottom: .2rem;
+}
+.type-card span { font-size: .85rem; color: var(--text-muted); }
+.type-card.az { background: #fef3c7; border-color: #fcd34d; }
+.genre-tiles { display: flex; flex-wrap: wrap; gap: .5rem; }
+.genre-tiles a {
+  text-decoration: none; color: var(--text);
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 999px; padding: .4rem .9rem; font-size: .88rem;
+}
+.genre-tiles a:hover { border-color: var(--accent); color: var(--accent); }
+.genre-tiles a span { color: var(--text-muted); font-size: .75rem; margin-left: .2rem; }

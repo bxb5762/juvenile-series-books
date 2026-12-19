@@ -273,9 +273,11 @@
     return { score: score, phrase: phraseScore > 0 };
   }
 
-  /* Title for alphabetical order, ignoring a leading "The", "A" or "(The)". */
+  /* Title for alphabetical order, ignoring a leading "The", "A" or "(The)"
+     and leading punctuation: 'The "Little Girl" Series' files under L,
+     "(Harper's) Camp Life" under H. */
   function sortKey(title) {
-    return title.replace(/^\s*\(?(the|a|an)\)?\s+/i, '');
+    return title.replace(/^\s*\(?(the|a|an)\)?\s+/i, '').replace(/^[^\p{L}\p{N}]+/u, '');
   }
 
   /*
