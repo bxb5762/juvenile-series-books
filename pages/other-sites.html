@@ -37,86 +37,98 @@
   <main class="container other-sites">
     <h1 class="page-title">Other Series Book Sites</h1>
     <p class="page-subtitle">
-      More catalogs, collector guides and free e-books for vintage series books.
-      These sites aren’t part of Juvenile Series Books; links open in a new tab.
+      Catalogs, collector guides and free e-books on other websites. Links open in a new tab.
     </p>
 
     <!--
-      To add a site: copy a whole <a class="site-card"> block into the right
-      group, then fill in the address (twice: href and the domain line), name
-      and description. Keep target="_blank" rel="noopener" on outside links.
+      Each site is a card like the home page's search results. To add a site,
+      copy a whole <a class="result-card"> block into the right group and
+      change: the address (href), the name (result-card-title), the domain
+      line, 1 or 2 tags (the first one is the subject), and one short line
+      about what's there (result-card-snippet). Keep target="_blank"
+      rel="noopener" on outside links.
     -->
 
     <section class="site-group">
-      <h2>Series catalogs</h2>
-      <div class="site-cards">
-        <a class="site-card" href="https://seriesbooks.net/" target="_blank" rel="noopener">
-          <strong>seriesbooks.net</strong>
-          <span class="site-desc">Information on many boys’ and girls’ series, from the Hardy Boys, Nancy Drew and Tom Swift to lesser-known titles.</span>
-          <span class="site-url">seriesbooks.net</span>
+      <h2 class="section-heading">Series catalogs</h2>
+      <div class="results-grid">
+        <a class="result-card" href="https://seriesbooks.net/" target="_blank" rel="noopener">
+          <div class="result-card-title">seriesbooks.net</div>
+          <div class="result-card-author site-url">seriesbooks.net</div>
+          <div class="result-card-tags"><span class="tag tag-type">Boys’ &amp; girls’ series</span><span class="tag">book lists</span></div>
+          <div class="result-card-snippet">Pages on dozens of series, from the Hardy Boys and Nancy Drew to Tom Swift.</div>
         </a>
-        <a class="site-card" href="https://www.series-books.com/" target="_blank" rel="noopener">
-          <strong>Series Books for Girls</strong>
-          <span class="site-desc">Vintage girls’ series (and a few for boys), with histories and book lists for Betty Gordon, Beverly Gray and many more.</span>
-          <span class="site-url">series-books.com</span>
+        <a class="result-card" href="https://www.series-books.com/" target="_blank" rel="noopener">
+          <div class="result-card-title">Series Books for Girls</div>
+          <div class="result-card-author site-url">series-books.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">Girls’ series</span><span class="tag">histories</span></div>
+          <div class="result-card-snippet">Histories and book lists for Betty Gordon, Beverly Gray and many more.</div>
         </a>
-        <a class="site-card" href="https://19thcenturyjuvenileseries.com/serieslist.html" target="_blank" rel="noopener">
-          <strong>19th Century Juvenile Series</strong>
-          <span class="site-desc">An A–Z list of hundreds of juvenile series and publishers’ lines from the 1800s.</span>
-          <span class="site-url">19thcenturyjuvenileseries.com</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="site-group">
-      <h2>Single-series collector sites</h2>
-      <div class="site-cards">
-        <a class="site-card" href="https://hardyboys.us/hbart.htm" target="_blank" rel="noopener">
-          <strong>Hardy Boys Cover Art Gallery</strong>
-          <span class="site-desc">Every original Hardy Boys cover, from the 1927 dust jackets to the picture covers, with artists and dates.</span>
-          <span class="site-url">hardyboys.us</span>
-        </a>
-        <a class="site-card" href="https://www.hardyboysonline.net/content.php?page=home" target="_blank" rel="noopener">
-          <strong>Hardy Boys Online</strong>
-          <span class="site-desc">The Hardy Boys in depth: series history, text revisions, cover and interior art, characters and Bayport.</span>
-          <span class="site-url">hardyboysonline.net</span>
-        </a>
-        <a class="site-card" href="https://www.threeinvestigatorsbooks.com/" target="_blank" rel="noopener">
-          <strong>The Three Investigators U.S. Editions</strong>
-          <span class="site-desc">A collector’s guide to the U.S. editions, with a printing guide, first-printing tips and every cover.</span>
-          <span class="site-url">threeinvestigatorsbooks.com</span>
-        </a>
-        <a class="site-card" href="https://www.brainsbentonanthology.com/" target="_blank" rel="noopener">
-          <strong>Brains Benton Anthology</strong>
-          <span class="site-desc">A fan and collector site for the Brains Benton mystery series.</span>
-          <span class="site-url">brainsbentonanthology.com</span>
+        <a class="result-card" href="https://19thcenturyjuvenileseries.com/serieslist.html" target="_blank" rel="noopener">
+          <div class="result-card-title">19th Century Juvenile Series</div>
+          <div class="result-card-author site-url">19thcenturyjuvenileseries.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">1800s</span><span class="tag">A–Z list</span></div>
+          <div class="result-card-snippet">Hundreds of 19th-century series and publishers’ lines, A–Z.</div>
         </a>
       </div>
     </section>
 
     <section class="site-group">
-      <h2>Read the books free online</h2>
-      <div class="site-cards">
-        <a class="site-card" href="https://en.wikisource.org/wiki/Portal:Stratemeyer_Syndicate" target="_blank" rel="noopener">
-          <strong>Wikisource: Stratemeyer Syndicate</strong>
-          <span class="site-desc">Free online texts of Stratemeyer Syndicate series, from the Air Service Boys and Baseball Joe to Betty Gordon.</span>
-          <span class="site-url">en.wikisource.org</span>
+      <h2 class="section-heading">Single-series collector sites</h2>
+      <div class="results-grid">
+        <a class="result-card" href="https://hardyboys.us/hbart.htm" target="_blank" rel="noopener">
+          <div class="result-card-title">Hardy Boys Cover Art Gallery</div>
+          <div class="result-card-author site-url">hardyboys.us</div>
+          <div class="result-card-tags"><span class="tag tag-type">Hardy Boys</span><span class="tag">cover art</span></div>
+          <div class="result-card-snippet">Every original cover from 1927 on, with artists and dates.</div>
         </a>
-        <a class="site-card" href="https://www.fadedpage.com/" target="_blank" rel="noopener">
-          <strong>Faded Page</strong>
-          <span class="site-desc">Thousands of free e-books of older books, prepared by volunteers.</span>
-          <span class="site-url">fadedpage.com</span>
+        <a class="result-card" href="https://www.hardyboysonline.net/content.php?page=home" target="_blank" rel="noopener">
+          <div class="result-card-title">Hardy Boys Online</div>
+          <div class="result-card-author site-url">hardyboysonline.net</div>
+          <div class="result-card-tags"><span class="tag tag-type">Hardy Boys</span><span class="tag">history</span></div>
+          <div class="result-card-snippet">Series history, text revisions, art, characters and Bayport.</div>
+        </a>
+        <a class="result-card" href="https://www.threeinvestigatorsbooks.com/" target="_blank" rel="noopener">
+          <div class="result-card-title">The Three Investigators U.S. Editions</div>
+          <div class="result-card-author site-url">threeinvestigatorsbooks.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">Three Investigators</span><span class="tag">collecting</span></div>
+          <div class="result-card-snippet">A printing guide, first-printing tips and every U.S. cover.</div>
+        </a>
+        <a class="result-card" href="https://www.brainsbentonanthology.com/" target="_blank" rel="noopener">
+          <div class="result-card-title">Brains Benton Anthology</div>
+          <div class="result-card-author site-url">brainsbentonanthology.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">Brains Benton</span><span class="tag">collecting</span></div>
+          <div class="result-card-snippet">A fan and collector site for the mystery series.</div>
         </a>
       </div>
     </section>
 
     <section class="site-group">
-      <h2>Booksellers</h2>
-      <div class="site-cards">
-        <a class="site-card" href="https://newportvintagebooks.com/index.html" target="_blank" rel="noopener">
-          <strong>Newport Vintage Books</strong>
-          <span class="site-desc">Vintage boys’ and girls’ series books and dust jackets for sale, plus collector tips on first editions and publisher imprints.</span>
-          <span class="site-url">newportvintagebooks.com</span>
+      <h2 class="section-heading">Read the books free online</h2>
+      <div class="results-grid">
+        <a class="result-card" href="https://en.wikisource.org/wiki/Portal:Stratemeyer_Syndicate" target="_blank" rel="noopener">
+          <div class="result-card-title">Wikisource: Stratemeyer Syndicate</div>
+          <div class="result-card-author site-url">en.wikisource.org</div>
+          <div class="result-card-tags"><span class="tag tag-type">Stratemeyer Syndicate</span><span class="tag">free texts</span></div>
+          <div class="result-card-snippet">Syndicate series to read online, from the Air Service Boys to Betty Gordon.</div>
+        </a>
+        <a class="result-card" href="https://www.fadedpage.com/" target="_blank" rel="noopener">
+          <div class="result-card-title">Faded Page</div>
+          <div class="result-card-author site-url">fadedpage.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">Free e-books</span></div>
+          <div class="result-card-snippet">Thousands of older books, prepared by volunteers.</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="site-group">
+      <h2 class="section-heading">Booksellers</h2>
+      <div class="results-grid">
+        <a class="result-card" href="https://newportvintagebooks.com/index.html" target="_blank" rel="noopener">
+          <div class="result-card-title">Newport Vintage Books</div>
+          <div class="result-card-author site-url">newportvintagebooks.com</div>
+          <div class="result-card-tags"><span class="tag tag-type">For sale</span><span class="tag">dust jackets</span></div>
+          <div class="result-card-snippet">Series books and dust jackets, plus guides to first editions and imprints.</div>
         </a>
       </div>
     </section>

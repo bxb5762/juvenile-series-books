@@ -148,12 +148,16 @@ Renaming changes the page's web address. Follow the steps in
 
 ### Add a site to "Other Series Book Sites"
 
-Edit `pages/other-sites.html`. Copy a whole `<a class="site-card">` block into
+Edit `pages/other-sites.html`. Each site is a card in the same style as the
+home page's search results. Copy a whole `<a class="result-card">` block into
 the right group (Series catalogs, Single-series collector sites, Read the books
 free online, Booksellers), then change:
-- the address, in both `href` and the domain line;
+- the address (`href`);
 - the name;
-- the one-line description.
+- the domain line;
+- one or two tags (the first, highlighted one is the subject; the second is
+  lowercase, like the genre tags);
+- one short line about what's on the site.
 
 Then commit and push. No tool run is needed: the page's title and description
 are fixed in `tools/update-page-head.py` (`OTHER`).
