@@ -41,9 +41,6 @@ _Last updated: 2026-12-19_
 
 ### Content to fill in
 
-- [ ] **Stray characters.** `pioneer-boys.html` has two Chinese characters
-  (修维) and `north-pole-series.html` has an invisible placeholder character
-  (U+FFFC), probably from copy and paste.
 - [ ] **Melody Lane author looks wrong.** `melody-lane-mystery-stories.html`
   lists the author as "Lilian Garis Grosset". "Grosset" is probably the
   publisher (Grosset & Dunlap) added by mistake.
@@ -278,6 +275,8 @@ _Counted on 2026-12-19._
   links written into `index.html` by `build-search-index.py`; scripts load
   with `defer`; fonts hosted on the site (`assets/fonts/`, with their
   licenses); gray text and footer text darkened/lightened to pass contrast.
+- [x] Removed stray characters: "维修" on `pioneer-boys.html` and an invisible
+  placeholder (U+FFFC) on `north-pole-series.html`.
 - [x] Google Search Console set up: Domain property for
   `juvenilebookseries.com`, verified with a DNS TXT record in Squarespace;
   sitemap submitted (status: Success).
