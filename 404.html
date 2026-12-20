@@ -8,6 +8,21 @@
     (/pages/series/typo.html), so every link here starts from the site root.
     Not managed by tools/update-page-head.py.
   -->
+  <script>
+    // Renamed pages: send an old address (a bookmark, a search result) to the
+    // page's new address. When you rename a page, add a line here:
+    //   '/pages/series/old-name.html': '/pages/series/new-name.html',
+    // tools/check-pages.py checks that every new address exists.
+    (function () {
+      var moved = {
+        '/pages/series/frontierboys.html': '/pages/series/frontier-boys.html',
+        '/pages/series/hunniwellboys.html': '/pages/series/hunniwell-boys.html',
+        '/pages/series/princesspolly.html': '/pages/series/princess-polly.html'
+      };
+      var to = moved[location.pathname];
+      if (to) location.replace(to + location.search + location.hash);
+    })();
+  </script>
   <title>Page Not Found | Juvenile Series Books</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="/favicon.ico" sizes="48x48">

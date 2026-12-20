@@ -101,11 +101,15 @@ to the list on 2026-12-19, because older pages already used them.
 
 ## Checking the tags
 
+`python3 tools/check-pages.py` (run first by `tools/update-site.py`) checks
+every page against the tables above: an unknown or misspelled series type or
+genre, a repeated genre, more than 4 genres, `TBD` mixed with genres, or a
+`data-series-id` that doesn't match the file name. To add a genre, add a row
+to the Genres table first.
+
 To list every genre in use and how many pages use it:
 
 ```sh
 grep -ho 'data-genres="[^"]*"' pages/series/*.html \
   | sed 's/data-genres="//;s/"//' | tr ' ' '\n' | sort | uniq -c | sort -rn
 ```
-
-Any value in that output that isn't in the table above is a mistake to fix.

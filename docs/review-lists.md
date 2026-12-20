@@ -116,7 +116,7 @@ Pages with a hidden note `<!-- NEEDS-REVIEW: what to check -->`. Visitors don't 
 | [Peter Pocket Series](../pages/series/peter-pocket-series.html) | May Justus | Boys | 4 | 1927–1955 |
 | [Polly Prentiss Series](../pages/series/polly-prentiss-series.html) | Elizabeth Lincoln Gould | Girls | 4 | 1902–1914 |
 | [Pop-Guns Series](../pages/series/pop-guns-series.html) | Aunt Fanny (Frances Elizabeth Mease Barrow) | Boys & Girls | 6 | 1864 |
-| [The Princess Polly Series](../pages/series/princesspolly.html) | Amy Brooks | Girls | 6 | 1910–1915 |
+| [The Princess Polly Series](../pages/series/princess-polly.html) | Amy Brooks | Girls | 6 | 1910–1915 |
 | [Prue Series](../pages/series/prue-series.html) | Amy Brooks | Girls | 6 | 1908–1913 |
 | [Puss-in-Boots Jr. Series](../pages/series/puss-in-boots-series.html) | David Cory | Boys & Girls | 10 | 1917–1922 |
 | [Quinnebasset Girls Series](../pages/series/quinnebasset-girls-series.html) | Sophie May | Girls | 7 | 1871–1903 |
@@ -372,7 +372,7 @@ No book on the page has a summary (`book-entry-blurb`).
 | [Peggy Stewart Series](../pages/series/peggy-stewart-series.html) | Gabrielle E. Jackson | Girls | 2 | 1911–1912 |
 | [Polly The Powers Model Series](../pages/series/polly-the-powers-model.html) | Kathryn Heisenfelt | Girls | 1 | 1942 |
 | [(Premium) Boy Scout Books / The Sterling Boy Scout Books](../pages/series/boy-scout-books-shaler.html) | Robert Shaler | Boys | 20 | 1914–1916 |
-| [The Princess Polly Series](../pages/series/princesspolly.html) | Amy Brooks | Girls | 6 | 1910–1915 |
+| [The Princess Polly Series](../pages/series/princess-polly.html) | Amy Brooks | Girls | 6 | 1910–1915 |
 | [Radio Boys Series](../pages/series/radio-boys-duffield.html) | J.W. Duffield, Frank Honeywell, Wayne Whipple, S.F. Aaron | Boys | 10 | 1922–1923 |
 | [Roy Rogers Series](../pages/series/roy-rogers.html) | Don H. Middleton, Cole Fannin, Snowden Miller et al | Boys | 11 | 1945–1957 |
 | [Sherburne Series](../pages/series/sherburne.html) | Amanda Minnie Douglas | Family | 12 | 1892–1907 |
@@ -418,7 +418,7 @@ No book on the page has a summary (`book-entry-blurb`).
 | [(The) Flying Machine Boys Series](../pages/series/flying-machine-boys.html) | Frank Walton | Boys | 6 | 1913–1915 |
 | [(The) Football Eleven Series](../pages/series/football-eleven.html) | Ralph Henry Barbour | Boys | 11 | 1914–1925 |
 | [(The) Fortune Hunters / Ted Jones Series](../pages/series/fortune-hunters.html) | Frank Gee Patchins | Boys | 4 | 1928 |
-| [(The) Frontier Boys Series](../pages/series/frontierboys.html) | Capt. Wyn Roosevelt | Boys | 11 | 1908–1912 |
+| [(The) Frontier Boys Series](../pages/series/frontier-boys.html) | Capt. Wyn Roosevelt | Boys | 11 | 1908–1912 |
 | [(The) Fun Loving Gang Series](../pages/series/fun-loving-gang.html) | Harold M. Sherman | Boys | 2 | 1934 |
 | [(The) G-Man's Son Series](../pages/series/gmans-son.html) | Warren F. Robinson | Boys | 3 | 1936–1937 |
 | [(The) Girl Scouts](../pages/series/girl-scouts-lavell.html) | Edith Lavell | Girls | 10 | 1922–1925 |
@@ -430,7 +430,7 @@ No book on the page has a summary (`book-entry-blurb`).
 | [(The) Hank Winton Series](../pages/series/hank-winton-series.html) | Montgomery M. Atwater | Boys | 5 | 1941–1956 |
 | [(The) Hickory Ridge Boy Scouts Series](../pages/series/hickory-ridge-boy-scouts.html) | Capt. Alan Douglas (St. George Rathborne) | Boys | 10 | 1913–1919 |
 | [(The) Hilltop Boys Series](../pages/series/hilltop-boys.html) | Cyril Burleigh | Boys | 5 | 1917–1919 |
-| [(The) Hunniwell Boys Series](../pages/series/hunniwellboys.html) | Levi Parker Wyman | Boys | 8 | 1928–1931 |
+| [(The) Hunniwell Boys Series](../pages/series/hunniwell-boys.html) | Levi Parker Wyman | Boys | 8 | 1928–1931 |
 | [(The) Jack Books / Jack Danvers Series](../pages/series/jack-books.html) | George Bird Grinnell | Boys | 7 | 1899–1913 |
 | [(The) Jack Ranger Series](../pages/series/jack-ranger.html) | Clarence Young | Boys | 6 | 1907–1911 |
 | [(The) Jim Ellis Series](../pages/series/jim-ellis-series.html) | Josef Berger (Jeremiah Digges) | Boys | 3 | 1939–1946 |

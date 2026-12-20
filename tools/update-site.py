@@ -2,16 +2,17 @@
 
     python3 tools/update-site.py
 
-1. update-page-head.py    page titles, descriptions and other <head> lines
-2. build-search-index.py  the home page's search data
-3. build-sitemap.py       sitemap.xml and robots.txt
-4. build-review-lists.py  docs/review-lists.md (pages that need work)
+1. check-pages.py         tag and structure mistakes (stops here if any)
+2. update-page-head.py    page titles, descriptions and other <head> lines
+3. build-search-index.py  the home page's search data and browse counts
+4. build-sitemap.py       sitemap.xml and robots.txt
+5. build-review-lists.py  docs/review-lists.md (pages that need work)
 
 Stops at the first tool that fails.
 """
 import os, subprocess, sys
 
-TOOLS = ['update-page-head.py', 'build-search-index.py', 'build-sitemap.py',
+TOOLS = ['check-pages.py', 'update-page-head.py', 'build-search-index.py', 'build-sitemap.py',
          'build-review-lists.py']
 
 here = os.path.dirname(os.path.abspath(__file__))

@@ -3,6 +3,10 @@
 Everything that still needs fixing, filling in or deciding for the site, plus a
 record of what's been done.
 
+**After editing pages,** run `python3 tools/update-site.py` (it checks the
+pages, then updates page heads, search data, sitemap and review lists), then
+commit. Pushing to `main` publishes the site.
+
 **How to use this file:**
 
 - **New problem:** add it under [Open issues](#open-issues) as a `- [ ]` item.
@@ -57,37 +61,14 @@ _Last updated: 2026-12-19_
   type and genres for 603 pages from each page's content. Check a sample,
   especially the 27 `mixed-series` and 5 `family-series` pages.
 
-### Search
-
-- [ ] **Watch the search file sizes.** `js/search-index.js` is about 540 KB
-  (about 140 KB as sent by a web server, which compresses it) and loads with
-  the home page; `js/search-notes.js` is about 790 KB and loads in the
-  background. Check them as the collection grows.
-
 ### Publishing
 
-- [ ] **Run `python3 tools/update-site.py` after editing pages,** then
-  commit: it updates the page heads, search data and sitemap. Pushing to
-  `main` publishes the site.
 - [ ] **Check Google Search Console in about a week** (around 2026-12-27):
   Indexing → Pages shows how many pages Google has indexed and why any
   aren't. "Discovered – currently not indexed" is normal for a new site.
 - [ ] **Recheck speed** with PageSpeed Insights (pagespeed.web.dev). First
   test on 2026-12-19 (mobile): home page 76, series pages 99; SEO 100.
 
-
-### Housekeeping
-
-- [ ] **The search index doesn't rebuild on its own.** Run
-  `python3 tools/build-search-index.py` after editing pages, or add a check that
-  reminds you before each commit.
-- [ ] **Tags aren't checked automatically.** Add a check (for example in the
-  rebuild tool) that warns about genres not in `series-tags.md`, more than 4
-  genres, a `data-series-id` that doesn't match the file name, or stray text
-  after `<body>`.
-- [ ] **Some file names run words together,** like `frontierboys.html`,
-  `princesspolly.html` and `hunniwellboys.html`. They follow the hyphen rule,
-  but `frontier-boys.html` would be easier to read.
 
 ---
 
@@ -119,7 +100,7 @@ _Counted on 2026-12-19._
 <details>
 <summary>Pages (30 pages)</summary>
 
-`alvin-fernald`, `bob-knight`, `boys-adventure-series-whitman`, `boys-book-of`, `brad-forrest-adventure`, `camp-and-trail`, `chicken-little-jane`, `eagle-lake`, `frank-and-andy`, `frontierboys`, `gmans-son`, `jack-heaton-series`, `jack-straw`, `little-woodcrafters`, `log-cabin-to-white-house`, `motion-picture-comrades`, `motor-boys-series`, `moving-picture-boys-appleton`, `ned-beals-series`, `noank-series`, `pacific-series`, `prue-series`, `radio-boys-duffield`, `red-gilbert`, `roger-baxter`, `skylarking-comrades`, `uncle-sam`, `united-states-midshipman`, `white-ribbon-boys`, `whitman-2300`
+`alvin-fernald`, `bob-knight`, `boys-adventure-series-whitman`, `boys-book-of`, `brad-forrest-adventure`, `camp-and-trail`, `chicken-little-jane`, `eagle-lake`, `frank-and-andy`, `frontier-boys`, `gmans-son`, `jack-heaton-series`, `jack-straw`, `little-woodcrafters`, `log-cabin-to-white-house`, `motion-picture-comrades`, `motor-boys-series`, `moving-picture-boys-appleton`, `ned-beals-series`, `noank-series`, `pacific-series`, `prue-series`, `radio-boys-duffield`, `red-gilbert`, `roger-baxter`, `skylarking-comrades`, `uncle-sam`, `united-states-midshipman`, `white-ribbon-boys`, `whitman-2300`
 
 </details>
 
@@ -128,7 +109,7 @@ _Counted on 2026-12-19._
 <details>
 <summary>Pages (13 pages)</summary>
 
-`boy-scouts-lerrigo`, `highwood-series`, `hillsfield-series`, `jim-ellis-series`, `joyce-and-the-secret-squadron`, `kidnapped-campers`, `mace-donegan-series`, `margery-morris-series`, `princesspolly`, `rival-campers`, `walt-henley`, `western-and-adventure`, `whitman-2300`
+`boy-scouts-lerrigo`, `highwood-series`, `hillsfield-series`, `jim-ellis-series`, `joyce-and-the-secret-squadron`, `kidnapped-campers`, `mace-donegan-series`, `margery-morris-series`, `princess-polly`, `rival-campers`, `walt-henley`, `western-and-adventure`, `whitman-2300`
 
 </details>
 
@@ -257,6 +238,16 @@ See [review-lists.md](review-lists.md#no-book-summaries).
   links written into `index.html` by `build-search-index.py`; scripts load
   with `defer`; fonts hosted on the site (`assets/fonts/`, with their
   licenses); gray text and footer text darkened/lightened to pass contrast.
+- [x] Renamed run-together file names: `frontierboys` → `frontier-boys`,
+  `hunniwellboys` → `hunniwell-boys`, `princesspolly` → `princess-polly`.
+  `404.html` forwards the old addresses to the new pages.
+- [x] New `tools/check-pages.py`, run first by `update-site.py`: checks series
+  types and genres against `series-tags.md`, `data-series-id`, stray text,
+  missing books, list links and the 404 redirects. All 951 pages pass.
+- [x] `build-search-index.py` reports compressed sizes and warns past 250 KB
+  (index) or 600 KB (notes). Replaces the "Watch the search file sizes" item.
+- [x] Merged the two "run the tools after editing" reminders into one note at
+  the top of this file.
 - [x] `www.juvenilebookseries.com` now redirects to `juvenilebookseries.com`
   (301), checked 2026-12-19.
 - [x] `README.md` at the repo root: overview, folders, commands, publishing,

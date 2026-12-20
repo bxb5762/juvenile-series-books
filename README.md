@@ -74,6 +74,7 @@ juvenile_series_books/
 ├── tools/                       Python tools that maintain the site (not published)
 │   ├── README.md                Details of each tool
 │   ├── update-site.py           Runs all the tools below, in order: use this one
+│   ├── check-pages.py           Checks pages for tag and structure mistakes
 │   ├── update-page-head.py      Writes each page's <head> (title, description, …)
 │   ├── build-search-index.py    Builds the search data and the home page counts
 │   ├── build-sitemap.py         Writes sitemap.xml and robots.txt
@@ -134,6 +135,16 @@ The publishing workflow copies only the website files (see
    `not listed (skipped)` for it.
 4. Run `python3 tools/update-site.py`, then commit and push.
 
+### Rename a series page
+
+Renaming changes the page's web address. Follow the steps in
+[tools/README.md](tools/README.md#renaming-a-series-page):
+1. `git mv` the file;
+2. update `data-series-id` and the complete list;
+3. add the old address to the `moved` list in `404.html`, so old links
+   still work;
+4. run `update-site.py`.
+
 ### Flag something to fix or research
 
 Put a hidden note anywhere in the page:
@@ -157,20 +168,23 @@ Run these from the repo folder
 
 | Command | What it does | When to run it |
 |---|---|---|
-| `python3 tools/update-site.py` | Runs the four tools below, in order, and stops if one fails. | **After any change to pages**, before committing. |
+| `python3 tools/update-site.py` | Runs the five tools below, in order, and stops if one fails. | **After any change to pages**, before committing. |
+| `python3 tools/check-pages.py` | Checks every series page: series type and genres from `docs/series-tags.md` (misspelled, repeated, more than 4), `data-series-id` matching the file name, stray text, missing books, broken list links, renamed-page redirects. Errors stop `update-site.py`. | Run first by `update-site.py`. |
 | `python3 tools/update-page-head.py` | Writes the `<head>` of every page: the title and description Google shows, the canonical link (the page's official address), icons, link-preview tags, font and CSS links. On the home page it also writes site-name data for Google. | Run by `update-site.py`. |
-| `python3 tools/build-search-index.py` | Rebuilds `js/search-index.js` and `js/search-notes.js` from the pages, and writes the counts and genre links into the home page's "Browse the collection" section. Reports broken or unlisted pages. | Run by `update-site.py`. |
+| `python3 tools/build-search-index.py` | Rebuilds `js/search-index.js` and `js/search-notes.js` from the pages, and writes the counts and genre links into the home page's "Browse the collection" section. Warns if the search files get too big for phones. | Run by `update-site.py`. |
 | `python3 tools/build-sitemap.py` | Writes `sitemap.xml` (every page with its last-changed date) and `robots.txt`. | Run by `update-site.py`. |
 | `python3 tools/build-review-lists.py` | Writes `docs/review-lists.md`: pages with `NEEDS-REVIEW` notes, `TBD` genres, and no book summaries. | Run by `update-site.py`. |
 
 A normal `update-site.py` run prints something like:
 
 ```
+== check-pages.py
+checked 951 pages: 0 errors, 0 warnings
 == update-page-head.py
 checked 953 pages, updated 2
 == build-search-index.py
-wrote 951 records to …/js/search-index.js (538 KB)
-wrote 951 records to …/js/search-notes.js (791 KB)
+wrote 951 records to …/js/search-index.js (538 KB, 141 KB compressed)
+wrote 951 records to …/js/search-notes.js (791 KB, 266 KB compressed)
 browse counts in …/index.html: 951 series, top 14 genres
 == build-sitemap.py
 wrote sitemap.xml (953 pages) and robots.txt
@@ -178,7 +192,9 @@ wrote sitemap.xml (953 pages) and robots.txt
 wrote docs/review-lists.md: 2 needs review, 114 genres TBD, 318 no book summaries
 ```
 
-Running the tools twice in a row changes nothing the second time. More detail
+If `check-pages.py` reports an `ERROR`, nothing else runs: fix the page it
+names and run again. Running the tools twice in a row changes nothing the
+second time. More detail
 is in [tools/README.md](tools/README.md).
 
 **One-time setup:** the tools need Python 3 and BeautifulSoup:
@@ -333,8 +349,9 @@ The full rules are in [docs/series-tags.md](docs/series-tags.md) and at the
 top of the template. In short:
 
 - **File names:** lowercase words joined by hyphens, e.g.
-  `ruth-fielding.html`. Renaming a page changes its web address, so update
-  the complete list and any links to it.
+  `ruth-fielding.html`, with every word separated (`frontier-boys`, not
+  `frontierboys`). Renaming a page changes its web address; see
+  [Rename a series page](#rename-a-series-page).
 - **Body tag:** every series page starts its `<body>` like this:
   ```html
   <body
@@ -403,7 +420,9 @@ top of the template. In short:
   A–Z** link.
 - **404 page:** `404.html` is shown for any address that doesn't exist. Its
   links start with `/` because it can appear at any depth. It's the only page
-  written that way and isn't managed by the tools.
+  written that way and isn't managed by the tools. It also forwards the old
+  addresses of renamed pages to their new ones (the `moved` list), e.g.
+  `frontierboys.html` → `frontier-boys.html`.
 - **Fonts:** Inter for text and Lora for headings, hosted with the site (free
   SIL Open Font License, included). The site makes no requests to Google
   Fonts.
@@ -426,6 +445,7 @@ top of the template. In short:
 | **A device still shows the old Squarespace page** | Old DNS answers can be cached for up to 4 hours. On an iPhone: Airplane Mode on and off, and Settings → Apps → Safari → Clear History and Website Data. On Wi-Fi, restarting the router also helps. |
 | **A new page doesn't appear in search** | It must be linked from `pages/complete-series-list.html`. Then run `update-site.py`, which prints `not listed (skipped)` for unlisted pages. |
 | **Search shows the old version of a page** | Run `python3 tools/update-site.py`, then commit and push. |
+| **`check-pages.py` reports an ERROR** | Fix what it names: usually a misspelled genre or series type, or a `data-series-id` that doesn't match the file name. Allowed values are in `docs/series-tags.md`. |
 | **A tool fails with `No module named 'bs4'`** | `pip3 install beautifulsoup4`. |
 | **Certificate or HTTPS warnings** | Check repo **Settings → Pages**: the custom domain must be `juvenilebookseries.com`, Enforce HTTPS on. Don't change the DNS records. |
 | **Some links to readseries.com don't work** | Known: that site is broken (bad certificate, 404). About 20 pages link to it; they're being left as they are for now. |

@@ -9,6 +9,7 @@ Each one also works from any other folder, because it finds the site on its own.
 | Tool | What it does |
 |------|--------------|
 | [`update-site.py`](#update-sitepy) | Runs all the tools below, in order. **Use this after editing pages.** |
+| [`check-pages.py`](#check-pagespy) | Checks every series page for tag and structure mistakes |
 | [`update-page-head.py`](#update-page-headpy) | Writes every page's `<head>`: title, description, canonical link, icons, link previews, styles |
 | [`build-search-index.py`](#build-search-indexpy) | Rebuilds the home page's search data from the series pages, and the counts and genre links in its "Browse the collection" section |
 | [`build-sitemap.py`](#build-sitemappy) | Writes `sitemap.xml` and `robots.txt` |
@@ -27,8 +28,8 @@ then commit and push. Every push to `main` publishes the site through
 
 ## update-site.py
 
-Runs `update-page-head.py`, `build-search-index.py`, `build-sitemap.py` and
-`build-review-lists.py`, in that order, and stops if one fails. Needs BeautifulSoup
+Runs `check-pages.py`, `update-page-head.py`, `build-search-index.py`,
+`build-sitemap.py` and `build-review-lists.py`, in that order, and stops if one fails. Needs BeautifulSoup
 (`pip3 install beautifulsoup4`).
 
 ---
@@ -103,11 +104,16 @@ For each series it records:
 A normal run ends with a line like:
 
 ```
-wrote 952 records to .../js/search-index.js (539 KB)
-wrote 952 records to .../js/search-notes.js (791 KB)
+wrote 951 records to .../js/search-index.js (538 KB, 141 KB compressed)
+wrote 951 records to .../js/search-notes.js (791 KB, 266 KB compressed)
+browse counts in .../index.html: 951 series, top 14 genres
 ```
 
-It may also print:
+"Compressed" is about what visitors download: GitHub Pages compresses the
+files before sending them. It may also print:
+
+- **`WARNING: … KB compressed, over the … KB guide`**: see
+  [Watch the search file sizes](#watch-the-search-file-sizes).
 
 - **`BROKEN list link: <file>`**: the complete series list links to a page
   that doesn't exist. Fix the link in `pages/complete-series-list.html`.
@@ -127,6 +133,20 @@ It may also print:
   series notes…" instead of "no results".
 - Publisher text such as "Read it online!" or illustrator credits is filtered
   out of the publisher list.
+
+### Watch the search file sizes
+
+`search-index.js` loads with the home page, so its size affects how fast the
+page is ready on phones. `search-notes.js` loads in the background. The tool
+warns when either passes a guide size, compressed: **250 KB** for the index
+and **600 KB** for the notes (`WARN_KB` in the script). On 2026-12-19 they
+were 141 KB and 266 KB, for 951 series.
+
+If a warning appears, options include:
+
+- dropping alternate (`aka`) titles or publishers from the index;
+- loading the book titles in the background, like the notes;
+- splitting the data by first letter.
 
 ---
 
@@ -233,4 +253,54 @@ with something like:
 ```
 wrote docs/review-lists.md: 2 needs review, 114 genres TBD, 318 no book summaries
 ```
+
+---
+
+## check-pages.py
+
+Checks every series page for mistakes. `update-site.py` runs it first and
+stops if it finds an error, so a mistake never reaches the search data or the
+live site. The allowed series types and genres are read from
+`docs/series-tags.md`, so add a new genre there first.
+
+**Errors** (must be fixed):
+
+- `data-page-id` isn't `series-page`;
+- `data-series-id` doesn't match the file name;
+- `data-series-type` isn't a known series type;
+- `data-genres` is empty, has an unknown or misspelled genre, repeats one,
+  has more than 4, or mixes `TBD` with real genres;
+- text directly inside `<body>`, outside the header, main and footer
+  (usually a stray paste);
+- not exactly one `<h1>`, or no books;
+- `pages/complete-series-list.html` links to a page that doesn't exist;
+- a renamed-page redirect in `404.html` points to a page that doesn't exist,
+  or the old page still exists.
+
+**Warnings** (worth a look, but they don't stop anything):
+
+- a page not linked from the complete list (search and the sitemap skip it);
+- no "By …" author line;
+- placeholder text visitors can see: `FIX`, `XXX`, `TODO` or `TBD` in the
+  page body. Hidden comments are fine.
+
+A clean run prints:
+
+```
+checked 951 pages: 0 errors, 0 warnings
+```
+
+---
+
+## Renaming a series page
+
+1. Rename the file with git, so its history follows:
+   `git mv pages/series/old-name.html pages/series/new-name.html`.
+2. Change `data-series-id` on the page to the new name.
+3. Change the link in `pages/complete-series-list.html`, and any links to it
+   from other pages.
+4. Add the old address to the `moved` list in `404.html`, so bookmarks and
+   Google results still reach the page:
+   `'/pages/series/old-name.html': '/pages/series/new-name.html',`
+5. Run `python3 tools/update-site.py`. `check-pages.py` checks the redirect.
 

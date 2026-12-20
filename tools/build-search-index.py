@@ -14,7 +14,7 @@ Writes two files:
   js/search-notes.js  SEARCH_NOTES: {file: full notes text}, loaded by the
                       home page in the background
 """
-import glob, json, os, re, sys
+import glob, gzip, json, os, re, sys
 from bs4 import BeautifulSoup
 
 YEAR = re.compile(r'^\d{4}s?$')
@@ -89,12 +89,24 @@ def record(path, root):
         'notes': notes,
     }
 
+# Size warnings, in KB as sent to visitors (compressed, as GitHub Pages
+# sends them). The index loads with the home page, so it matters most; the
+# notes load in the background. Past these sizes, the home page gets slower on
+# phones: time to look at splitting or trimming the data.
+WARN_KB = {'SEARCH_INDEX': 250, 'SEARCH_NOTES': 600}
+
+
 def write(path, name, data):
     with open(path, 'w', encoding='utf-8') as fh:
         fh.write(f'var {name}=')
         json.dump(data, fh, ensure_ascii=False, separators=(',', ':'))
         fh.write(';\n')
-    print(f'wrote {len(data)} records to {path} ({os.path.getsize(path) // 1024} KB)')
+    raw = open(path, 'rb').read()
+    sent = len(gzip.compress(raw, 6)) // 1024
+    print(f'wrote {len(data)} records to {path} ({len(raw) // 1024} KB, {sent} KB compressed)')
+    if sent > WARN_KB[name]:
+        print(f'  WARNING: {os.path.basename(path)} is {sent} KB compressed, over the '
+              f'{WARN_KB[name]} KB guide. See "Watch the search file sizes" in tools/README.md.')
 
 BROWSE_GENRES = 14   # genre links in the home page's "Popular genres"
 
