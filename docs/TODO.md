@@ -71,9 +71,14 @@ _Last updated: 2026-12-19_
 - [ ] **Run `python3 tools/update-site.py` after editing pages,** then
   commit: it updates the page heads, search data and sitemap. Pushing to
   `main` publishes the site.
-- [ ] **Google Search Console.** Add the site, verify it, submit
-  `https://juvenilebookseries.com/sitemap.xml`, then check the Pages report
-  after a few days.
+- [ ] **Check Google Search Console in about a week** (around 2026-12-27):
+  Indexing → Pages shows how many pages Google has indexed and why any
+  aren't. "Discovered – currently not indexed" is normal for a new site.
+- [ ] **Test speed and mobile** with PageSpeed Insights (pagespeed.web.dev)
+  on the home page and a few series pages.
+- [ ] **`www` redirect.** `www.juvenilebookseries.com` shows the site instead
+  of redirecting to `juvenilebookseries.com`. Harmless (canonical links point
+  Google to the main address); recheck later.
 
 
 ### Housekeeping
@@ -266,6 +271,9 @@ _Counted on 2026-12-19._
   `docs/`, `tools/` and `templates/` are no longer on the site.
 - [x] Fixed "Their is" on `bonita-granville.html`; `virginia.html` author is
   Helen Sherman Griffith.
+- [x] Google Search Console set up: Domain property for
+  `juvenilebookseries.com`, verified with a DNS TXT record in Squarespace;
+  sitemap submitted (status: Success).
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).
