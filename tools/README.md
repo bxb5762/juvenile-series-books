@@ -12,6 +12,7 @@ Each one also works from any other folder, because it finds the site on its own.
 | [`update-page-head.py`](#update-page-headpy) | Writes every page's `<head>`: title, description, canonical link, icons, link previews, styles |
 | [`build-search-index.py`](#build-search-indexpy) | Rebuilds the home page's search data from the series pages, and the counts and genre links in its "Browse the collection" section |
 | [`build-sitemap.py`](#build-sitemappy) | Writes `sitemap.xml` and `robots.txt` |
+| [`build-review-lists.py`](#build-review-listspy) | Writes `docs/review-lists.md`: pages that need review, TBD genres, no book summaries |
 
 After adding or editing series pages, run:
 
@@ -26,8 +27,8 @@ then commit and push. Every push to `main` publishes the site through
 
 ## update-site.py
 
-Runs `update-page-head.py`, `build-search-index.py` and `build-sitemap.py`,
-in that order, and stops if one fails. Needs BeautifulSoup
+Runs `update-page-head.py`, `build-search-index.py`, `build-sitemap.py` and
+`build-review-lists.py`, in that order, and stops if one fails. Needs BeautifulSoup
 (`pip3 install beautifulsoup4`).
 
 ---
@@ -210,5 +211,26 @@ No extra packages needed. A normal run ends with:
 
 ```
 wrote sitemap.xml (953 pages) and robots.txt
+```
+
+---
+
+## build-review-lists.py
+
+Writes `docs/review-lists.md`, lists of series pages that need work, each with
+a link, author, type, book count and years:
+
+- **Needs review:** pages with a hidden note
+  `<!-- NEEDS-REVIEW: what to check -->`. Put one anywhere in a page to flag
+  something to fix or research. Visitors, search and the page description
+  don't see it. Delete the note when it's settled.
+- **Genres marked TBD:** `data-genres="TBD"`.
+- **No book summaries:** no book on the page has a `book-entry-blurb`.
+
+The file is rebuilt every time, so don't edit it by hand. A normal run ends
+with something like:
+
+```
+wrote docs/review-lists.md: 2 needs review, 114 genres TBD, 318 no book summaries
 ```
 
