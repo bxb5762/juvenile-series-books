@@ -66,6 +66,13 @@ _Last updated: 2026-12-19_
   the home page; `js/search-notes.js` is about 790 KB and loads in the
   background. Check them as the collection grows.
 
+### Publishing
+
+- [ ] **Keep `docs/`, `tools/` and `templates/` off the published site.**
+  GitHub Pages publishes the whole repo, so they're reachable at
+  `juvenilebookseries.com/docs/TODO.md` and so on (nothing links to them).
+  A GitHub Actions workflow can publish only the website files.
+
 ### Housekeeping
 
 - [ ] **The search index doesn't rebuild on its own.** Run
@@ -81,8 +88,6 @@ _Last updated: 2026-12-19_
 - [ ] **CSS loads in a chain.** `css/main.css` imports four other files, and
   `variables.css` imports Google Fonts, so the browser fetches them one after
   another. Linking them directly from each page would load faster.
-- [ ] **Hosting.** GitHub Pages is off for now. Decide whether to publish the
-  site and where.
 
 ---
 
@@ -241,6 +246,9 @@ _Counted on 2026-12-19._
   `AUTHOR`, `BOOK_1`…) and took it off the complete list (now 951 series).
 - [x] Removed "illustrators" from the home page description; the site doesn't
   cover illustrators.
+- [x] Published on GitHub Pages at `https://juvenilebookseries.com/`
+  (domain at Squarespace, DNS pointed to GitHub; `CNAME` and `.nojekyll`
+  added to the repo).
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).
