@@ -153,7 +153,8 @@ home page's search results. Copy a whole `<a class="result-card">` block into
 the right group (Series catalogs, Single-series collector sites, Read the books
 free online, Booksellers), then change:
 - the address (`href`);
-- the name;
+- the name, keeping its last word inside `<span class="ext-link">`, which
+  adds the external-link icon;
 - the domain line;
 - one or two tags (the first, highlighted one is the subject; the second is
   lowercase, like the genre tags);
