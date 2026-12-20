@@ -8,7 +8,27 @@ Each one also works from any other folder, because it finds the site on its own.
 
 | Tool | What it does |
 |------|--------------|
+| [`update-site.py`](#update-sitepy) | Runs all the tools below, in order. **Use this after editing pages.** |
+| [`update-page-head.py`](#update-page-headpy) | Writes every page's `<head>`: title, description, canonical link, icons, link previews, styles |
 | [`build-search-index.py`](#build-search-indexpy) | Rebuilds the home page's search data from the series pages |
+| [`build-sitemap.py`](#build-sitemappy) | Writes `sitemap.xml` and `robots.txt` |
+
+After adding or editing series pages, run:
+
+```
+python3 tools/update-site.py
+```
+
+then commit and push. Every push to `main` publishes the site through
+`.github/workflows/pages.yml`, which doesn't run these tools itself.
+
+---
+
+## update-site.py
+
+Runs `update-page-head.py`, `build-search-index.py` and `build-sitemap.py`,
+in that order, and stops if one fails. Needs BeautifulSoup
+(`pip3 install beautifulsoup4`).
 
 ---
 
@@ -117,3 +137,78 @@ When you add a script here:
 2. Add a row to the table at the top of this file.
 3. Add a section below that covers what it does, when to run it, how to run it,
    and its dependencies.
+
+---
+
+## update-page-head.py
+
+Writes the `<head>` of every series page, the home page and the complete list.
+Google shows the title and description as the link text and the short summary
+in search results. It also writes:
+
+- **canonical link:** the page's official address on
+  `https://juvenilebookseries.com/` (`BASE_URL` in the script), so Google
+  treats `www`, `index.html` and `?q=` addresses as the same page;
+- **icons:** `favicon.ico` and `assets/images/icons/`;
+- **link previews** (Open Graph): title, description, address and the share
+  image `assets/images/social-card.png`;
+- **styles:** Google Fonts and `css/main.css`;
+- **home page only:** a schema.org `WebSite` block with the site name.
+
+`404.html` isn't managed by the tool; edit it by hand.
+
+### When to run it
+
+After adding a series page, or changing a page's title, author, notes or books.
+
+### How to run it
+
+```
+python3 tools/update-page-head.py
+```
+
+It needs BeautifulSoup, like `build-search-index.py` (`pip3 install beautifulsoup4`).
+
+### What it writes
+
+- **Title:** `<series> — <author> | Juvenile Series Books`. With three or more
+  authors, only the first is named, followed by "and others", so the title
+  stays readable.
+- **Description:** at most 160 characters, taken from:
+  - **the notes:** whole sentences from the start of the notes, or the first
+    160 characters cut at a word and ending in "…". Links such as "Goodreads
+    URL" are left out.
+  - **the books,** when the notes are a placeholder ("Series Overview
+    Needed...", or starting with "FIX"), shorter than 70 characters, or the
+    same as another page's notes: "Highwood Series by Ralph Henry Barbour: 3
+    books, 1928–1929. Includes Lovell Leads Off, …".
+- **Home page and complete list:** fixed text set at the top of the script
+  (`HOME` and `LIST`), with the current series count filled in.
+
+Only these `<head>` lines change; the rest of each page is left exactly as it
+is. A second run changes nothing, and it prints how many
+pages it updated:
+
+```
+checked 953 pages, updated 0
+```
+
+---
+
+## build-sitemap.py
+
+Writes `sitemap.xml` and `robots.txt` at the site root.
+
+- **sitemap.xml** lists the home page, the complete series list and every
+  series page the complete list links to, each with its last-changed date
+  (its last git commit, or today if it has uncommitted changes). Submit it in
+  Google Search Console.
+- **robots.txt** lets every search engine crawl the whole site and points to
+  the sitemap.
+
+No extra packages needed. A normal run ends with:
+
+```
+wrote sitemap.xml (953 pages) and robots.txt
+```
+

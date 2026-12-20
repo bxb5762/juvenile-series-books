@@ -23,14 +23,17 @@
      alternate title (book-entry-aka) and additional info (book-entry-info).
      Delete any you don't need. Copy a whole <li class="book-entry"> for
      more books.
-  4. Add the page to pages/complete-series-list.html, then rebuild the search:
-     python3 tools/build-search-index.py
+  4. Add the page to pages/complete-series-list.html, then run
+       python3 tools/update-site.py
+     (page head, search data and sitemap), and commit: pushing to main
+     publishes the site.
 -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1" name="viewport" />
-    <title>TITLE — AUTHOR</title>
+    <title>TITLE — AUTHOR | Juvenile Series Books</title>
+    <meta name="description" content="Filled in by tools/update-page-head.py" />
     <link href="../../css/main.css" rel="stylesheet" />
   </head>
   <body

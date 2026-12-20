@@ -1,0 +1,49 @@
+# Publish the website to GitHub Pages (https://juvenilebookseries.com/).
+#
+# Runs on every push to main. Only the website files listed in "Collect the
+# website files" are published; docs/, tools/, templates/ and other repo
+# files stay in GitHub but are not on the site.
+#
+# The tools in tools/ are not run here: run `python3 tools/update-site.py`
+# locally and commit the results (search data, sitemap, page heads).
+
+name: Publish site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Collect the website files
+        run: |
+          mkdir _site
+          cp index.html 404.html favicon.ico robots.txt sitemap.xml _site/
+          cp -R css js pages assets _site/
+          echo "Publishing $(find _site -type f | wc -l) files"
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      - id: deploy
+        uses: actions/deploy-pages@v5

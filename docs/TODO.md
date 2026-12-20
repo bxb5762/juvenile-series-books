@@ -68,10 +68,13 @@ _Last updated: 2026-12-19_
 
 ### Publishing
 
-- [ ] **Keep `docs/`, `tools/` and `templates/` off the published site.**
-  GitHub Pages publishes the whole repo, so they're reachable at
-  `juvenilebookseries.com/docs/TODO.md` and so on (nothing links to them).
-  A GitHub Actions workflow can publish only the website files.
+- [ ] **Run `python3 tools/update-site.py` after editing pages,** then
+  commit: it updates the page heads, search data and sitemap. Pushing to
+  `main` publishes the site.
+- [ ] **Google Search Console.** Add the site, verify it, submit
+  `https://juvenilebookseries.com/sitemap.xml`, then check the Pages report
+  after a few days.
+
 
 ### Housekeeping
 
@@ -85,9 +88,6 @@ _Last updated: 2026-12-19_
 - [ ] **Some file names run words together,** like `frontierboys.html`,
   `princesspolly.html` and `hunniwellboys.html`. They follow the hyphen rule,
   but `frontier-boys.html` would be easier to read.
-- [ ] **CSS loads in a chain.** `css/main.css` imports four other files, and
-  `variables.css` imports Google Fonts, so the browser fetches them one after
-  another. Linking them directly from each page would load faster.
 
 ---
 
@@ -249,6 +249,23 @@ _Counted on 2026-12-19._
 - [x] Published on GitHub Pages at `https://juvenilebookseries.com/`
   (domain at Squarespace, DNS pointed to GitHub; `CNAME` and `.nojekyll`
   added to the repo).
+- [x] Every page has a search-engine description (written by the new
+  `tools/update-page-head.py` from the notes, or from the book list when the
+  notes are a placeholder) and the site name in its title: "Tom Swift
+  Series — Victor Appleton | Juvenile Series Books".
+- [x] Canonical links, site icons (`favicon.ico`, `assets/images/icons/`),
+  link-preview tags with a share image (`assets/images/social-card.png`) and
+  site-name data on the home page, all written by `tools/update-page-head.py`.
+- [x] `sitemap.xml` and `robots.txt`, written by the new
+  `tools/build-sitemap.py`. `tools/update-site.py` runs all the tools.
+- [x] All CSS combined into `css/main.css`; Google Fonts linked from each page
+  instead of loaded through a chain of `@import`s.
+- [x] `404.html` page with the site header and search box.
+- [x] Publishing through a GitHub Actions workflow
+  (`.github/workflows/pages.yml`) that publishes only the website files;
+  `docs/`, `tools/` and `templates/` are no longer on the site.
+- [x] Fixed "Their is" on `bonita-granville.html`; `virginia.html` author is
+  Helen Sherman Griffith.
 - [x] Full notes are searchable. The search data is split in two:
   `js/search-index.js` (loads with the page) and `js/search-notes.js` (the
   notes, loaded in the background).
