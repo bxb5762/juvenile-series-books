@@ -307,8 +307,9 @@ Other notes:
 - **TXT values** go in the "Text"/"Data" field, complete and exactly as given.
   The **Name** is `@` for the domain itself, unless a service gives you a
   specific name (like GitHub's `_github-pages-challenge-…`).
-- **Renewal:** keep the domain set to renew automatically at Squarespace. If
-  it lapses, the site goes offline.
+- **Renewal:** the domain is set to renew automatically at Squarespace
+  (confirmed 2026-12-19). Keep it that way: if it lapses, the site goes
+  offline.
 
 ---
 
@@ -418,7 +419,9 @@ top of the template. In short:
 
 - **Header:** every series page has a small search box and an **All Series
   A–Z** link.
-- **404 page:** `404.html` is shown for any address that doesn't exist. Its
+- **404 page:** `404.html` is shown for any address that doesn't exist. It
+  has a bookshelf drawing, a search box filled in with a guess from the bad
+  address, and browse cards. Its
   links start with `/` because it can appear at any depth. It's the only page
   written that way and isn't managed by the tools. It also forwards the old
   addresses of renamed pages to their new ones (the `moved` list), e.g.

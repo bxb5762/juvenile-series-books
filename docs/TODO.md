@@ -66,9 +66,6 @@ _Last updated: 2026-12-19_
 - [ ] **Check Google Search Console in about a week** (around 2026-12-27):
   Indexing → Pages shows how many pages Google has indexed and why any
   aren't. "Discovered – currently not indexed" is normal for a new site.
-- [ ] **Recheck speed** with PageSpeed Insights (pagespeed.web.dev). First
-  test on 2026-12-19 (mobile): home page 76, series pages 99; SEO 100.
-
 
 ---
 
@@ -238,6 +235,11 @@ See [review-lists.md](review-lists.md#no-book-summaries).
   links written into `index.html` by `build-search-index.py`; scripts load
   with `defer`; fonts hosted on the site (`assets/fonts/`, with their
   licenses); gray text and footer text darkened/lightened to pass contrast.
+- [x] Redesigned `404.html`: bookshelf drawing, large search box filled in
+  from the bad address, browse cards. Fixed the site name disappearing from
+  the header on phones on pages without a header search box.
+- [x] PageSpeed rechecked after the speed fixes: scores look good.
+- [x] Domain auto-renew confirmed on at Squarespace.
 - [x] Renamed run-together file names: `frontierboys` → `frontier-boys`,
   `hunniwellboys` → `hunniwell-boys`, `princesspolly` → `princess-polly`.
   `404.html` forwards the old addresses to the new pages.
