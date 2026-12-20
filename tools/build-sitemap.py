@@ -2,7 +2,8 @@
 
     python3 tools/build-sitemap.py
 
-The sitemap lists the home page, the complete series list and every series
+The sitemap lists the home page, the complete series list, the other-sites
+page and every series
 page the complete list links to (the same pages search covers), each with the
 date it last changed: the date of its last git commit, or today if it has
 changes not yet committed. robots.txt allows everything and points search
@@ -37,7 +38,7 @@ def last_changed(root):
 def main(root):
     listing = open(os.path.join(root, 'pages/complete-series-list.html'), encoding='utf-8').read()
     series = sorted(set(re.findall(r'href="series/([^"]+\.html)"', listing)))
-    pages = ['index.html', 'pages/complete-series-list.html'] + \
+    pages = ['index.html', 'pages/complete-series-list.html', 'pages/other-sites.html'] + \
             [f'pages/series/{f}' for f in series
              if os.path.exists(os.path.join(root, 'pages/series', f))]
     dates = last_changed(root)

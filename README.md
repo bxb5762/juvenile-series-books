@@ -51,6 +51,7 @@ juvenile_series_books/
 │
 ├── pages/
 │   ├── complete-series-list.html   All series A–Z: the master list of pages
+│   ├── other-sites.html            Other series book sites: links to catalogs, collector sites, e-books
 │   └── series/                     One page per series (951), e.g. tom-swift.html
 │
 ├── css/
@@ -144,6 +145,18 @@ Renaming changes the page's web address. Follow the steps in
 3. add the old address to the `moved` list in `404.html`, so old links
    still work;
 4. run `update-site.py`.
+
+### Add a site to "Other Series Book Sites"
+
+Edit `pages/other-sites.html`. Copy a whole `<a class="site-card">` block into
+the right group (Series catalogs, Single-series collector sites, Read the books
+free online, Booksellers), then change:
+- the address, in both `href` and the domain line;
+- the name;
+- the one-line description.
+
+Then commit and push. No tool run is needed: the page's title and description
+are fixed in `tools/update-page-head.py` (`OTHER`).
 
 ### Flag something to fix or research
 
@@ -419,6 +432,9 @@ top of the template. In short:
 
 - **Header:** every series page has a small search box and an **All Series
   A–Z** link.
+- **Footer:** every page links to **Other series book sites**
+  (`pages/other-sites.html`). The home page also links to it under "More
+  resources". Outside links there open in a new tab.
 - **404 page:** `404.html` is shown for any address that doesn't exist. It
   has a bookshelf drawing, a search box filled in with a guess from the bad
   address, and browse cards. Its

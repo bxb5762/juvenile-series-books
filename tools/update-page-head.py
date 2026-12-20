@@ -14,7 +14,8 @@ Series pages get:
                "Series Overview Needed...", a summary built from the books:
                "Tom Swift Series by Victor Appleton: 40 books, 1910–1941.
                Includes Tom Swift and His Motor-Cycle, ..."
-The home page and the complete list get fixed text (HOME and LIST below).
+The home page, the complete list and the other-sites page get fixed text
+(HOME, LIST and OTHER below).
 
 Every page also gets: a canonical link (its address on BASE_URL), the site
 icons, Open Graph tags for link previews (title, description, the share image
@@ -39,6 +40,9 @@ HOME = (f'{SITE} | American Girls’ and Boys’ Series Books, 1880–1960',
 LIST = (f'Complete Series List | {SITE}',
         'All {count} juvenile series in the collection, A–Z, from the Bobbsey '
         'Twins to Tom Swift: American girls’ and boys’ series books, 1880–1960.')
+OTHER = (f'Other Series Book Sites | {SITE}',
+         'Other websites for vintage juvenile series books: series catalogs, '
+         'collector guides for single series, free e-books and booksellers.')
 
 PLACEHOLDERS = re.compile(r'(?i)^(series overview needed|xxx|no notes|no information|fix\b)')
 # Words ending in "." that don't end a sentence.
@@ -206,6 +210,7 @@ def main(root):
     jobs = [(p, 'series', None) for p in series]
     jobs.append((os.path.join(root, 'index.html'), 'home', HOME))
     jobs.append((os.path.join(root, 'pages/complete-series-list.html'), 'list', LIST))
+    jobs.append((os.path.join(root, 'pages/other-sites.html'), 'list', OTHER))
     heads = {}
     for path, kind, fixed in jobs:
         if fixed:

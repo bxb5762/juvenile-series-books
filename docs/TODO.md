@@ -235,6 +235,10 @@ See [review-lists.md](review-lists.md#no-book-summaries).
   links written into `index.html` by `build-search-index.py`; scripts load
   with `defer`; fonts hosted on the site (`assets/fonts/`, with their
   licenses); gray text and footer text darkened/lightened to pass contrast.
+- [x] New page `pages/other-sites.html` ("Other Series Book Sites"): 10 sites
+  in four groups (catalogs, single-series collector sites, free e-books,
+  booksellers). Linked from the footer of every page and from "More resources"
+  on the home page; in the sitemap.
 - [x] Redesigned `404.html`: bookshelf drawing, large search box filled in
   from the bad address, browse cards. Fixed the site name disappearing from
   the header on phones on pages without a header search box.
