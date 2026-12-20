@@ -96,6 +96,32 @@ def write(path, name, data):
         fh.write(';\n')
     print(f'wrote {len(data)} records to {path} ({os.path.getsize(path) // 1024} KB)')
 
+BROWSE_GENRES = 14   # genre links in the home page's "Popular genres"
+
+
+def write_browse(path, recs):
+    """Write the counts and genre links of the home page's "Browse the
+    collection" section into index.html, so they show before the search
+    data loads."""
+    s = open(path, encoding='utf-8').read()
+    new = re.sub(r'(<span data-count-type="([^"]+)">)[^<]*(</span>)',
+                 lambda m: f'{m.group(1)}{sum(r["type"] == m.group(2) for r in recs)} series{m.group(3)}', s)
+    new = re.sub(r'(<span id="count-all">)[^<]*(</span>)', rf'\g<1>{len(recs)} series\g<2>', new)
+    counts = {}
+    for r in recs:                       # first-seen order breaks ties, as before
+        for g in r.get('genres') or []:
+            counts[g] = counts.get(g, 0) + 1
+    top = sorted(counts, key=lambda g: -counts[g])[:BROWSE_GENRES]
+    tiles = ''.join(f'\n        <a href="?genres={g}">{g.replace("-", " ")} <span>{counts[g]}</span></a>'
+                    for g in top)
+    new = re.sub(r'(<div class="genre-tiles" id="genre-tiles">).*?(</div>)',
+                 lambda m: m.group(1) + tiles + '\n      ' + m.group(2), new, flags=re.S)
+    if new != s:
+        with open(path, 'w', encoding='utf-8') as fh:
+            fh.write(new)
+    print(f'browse counts in {path}: {len(recs)} series, top {len(top)} genres')
+
+
 def main(root):
     on_disk = {os.path.basename(f) for f in glob.glob(os.path.join(root, 'pages/series/*.html'))}
     listing = open(os.path.join(root, 'pages/complete-series-list.html'), encoding='utf-8').read()
@@ -110,6 +136,7 @@ def main(root):
     notes = {r['file']: r.pop('notes') for r in recs}
     write(os.path.join(root, 'js/search-index.js'), 'SEARCH_INDEX', recs)
     write(os.path.join(root, 'js/search-notes.js'), 'SEARCH_NOTES', notes)
+    write_browse(os.path.join(root, 'index.html'), recs)
     for r in recs:
         if not r['title'] or not r['books']:
             print('  check:', r['file'], '(missing title or books)')

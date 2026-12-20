@@ -10,7 +10,7 @@ Each one also works from any other folder, because it finds the site on its own.
 |------|--------------|
 | [`update-site.py`](#update-sitepy) | Runs all the tools below, in order. **Use this after editing pages.** |
 | [`update-page-head.py`](#update-page-headpy) | Writes every page's `<head>`: title, description, canonical link, icons, link previews, styles |
-| [`build-search-index.py`](#build-search-indexpy) | Rebuilds the home page's search data from the series pages |
+| [`build-search-index.py`](#build-search-indexpy) | Rebuilds the home page's search data from the series pages, and the counts and genre links in its "Browse the collection" section |
 | [`build-sitemap.py`](#build-sitemappy) | Writes `sitemap.xml` and `robots.txt` |
 
 After adding or editing series pages, run:
@@ -152,7 +152,7 @@ in search results. It also writes:
 - **icons:** `favicon.ico` and `assets/images/icons/`;
 - **link previews** (Open Graph): title, description, address and the share
   image `assets/images/social-card.png`;
-- **styles:** Google Fonts and `css/main.css`;
+- **fonts and styles:** preloads for the fonts in `assets/fonts/` and the `css/main.css` link;
 - **home page only:** a schema.org `WebSite` block with the site name.
 
 `404.html` isn't managed by the tool; edit it by hand.

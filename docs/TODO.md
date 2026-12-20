@@ -41,6 +41,9 @@ _Last updated: 2026-12-19_
 
 ### Content to fill in
 
+- [ ] **Stray characters.** `pioneer-boys.html` has two Chinese characters
+  (修维) and `north-pole-series.html` has an invisible placeholder character
+  (U+FFFC), probably from copy and paste.
 - [ ] **Melody Lane author looks wrong.** `melody-lane-mystery-stories.html`
   lists the author as "Lilian Garis Grosset". "Grosset" is probably the
   publisher (Grosset & Dunlap) added by mistake.
@@ -74,8 +77,8 @@ _Last updated: 2026-12-19_
 - [ ] **Check Google Search Console in about a week** (around 2026-12-27):
   Indexing → Pages shows how many pages Google has indexed and why any
   aren't. "Discovered – currently not indexed" is normal for a new site.
-- [ ] **Test speed and mobile** with PageSpeed Insights (pagespeed.web.dev)
-  on the home page and a few series pages.
+- [ ] **Recheck speed** with PageSpeed Insights (pagespeed.web.dev). First
+  test on 2026-12-19 (mobile): home page 76, series pages 99; SEO 100.
 - [ ] **`www` redirect.** `www.juvenilebookseries.com` shows the site instead
   of redirecting to `juvenilebookseries.com`. Harmless (canonical links point
   Google to the main address); recheck later.
@@ -271,6 +274,10 @@ _Counted on 2026-12-19._
   `docs/`, `tools/` and `templates/` are no longer on the site.
 - [x] Fixed "Their is" on `bonita-granville.html`; `virginia.html` author is
   Helen Sherman Griffith.
+- [x] Speed and readability (from PageSpeed): home page counts and genre
+  links written into `index.html` by `build-search-index.py`; scripts load
+  with `defer`; fonts hosted on the site (`assets/fonts/`, with their
+  licenses); gray text and footer text darkened/lightened to pass contrast.
 - [x] Google Search Console set up: Domain property for
   `juvenilebookseries.com`, verified with a DNS TXT record in Squarespace;
   sitemap submitted (status: Success).

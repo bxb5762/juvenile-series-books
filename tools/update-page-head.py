@@ -18,7 +18,7 @@ The home page and the complete list get fixed text (HOME and LIST below).
 
 Every page also gets: a canonical link (its address on BASE_URL), the site
 icons, Open Graph tags for link previews (title, description, the share image
-assets/images/social-card.png), the Google Fonts and css/main.css links, and
+assets/images/social-card.png), font preloads and the css/main.css link, and
 on the home page a schema.org WebSite block with the site name.
 
 These lines are rewritten on every run; the rest of each page is left exactly
@@ -29,8 +29,6 @@ from bs4 import BeautifulSoup, Comment
 
 SITE = 'Juvenile Series Books'
 BASE_URL = 'https://juvenilebookseries.com/'   # the live site; canonical and share links use it
-FONTS = ('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600'
-         '&family=Lora:ital,wght@0,600;1,400&display=swap')
 MAX_DESC = 160           # Google shows roughly the first 155-160 characters
 MIN_NOTES = 70           # shorter notes aren't enough to describe a series
 
@@ -148,7 +146,7 @@ MANAGED = re.compile(
     r'^[ \t]*(?:'
     r'<title>.*?</title>'
     r'|<meta\b[^>]*(?:name="description"|property="og:|name="twitter:)[^>]*>'
-    r'|<link\b[^>]*rel="(?:stylesheet|canonical|icon|apple-touch-icon|preconnect)"[^>]*>'
+    r'|<link\b[^>]*rel="(?:stylesheet|canonical|icon|apple-touch-icon|preconnect|preload)"[^>]*>'
     r'|<script type="application/ld\+json">.*?</script>'
     r')[ \t]*\n', re.S | re.M)
 
@@ -173,9 +171,8 @@ def head_block(kind, page_title, desc, url, prefix, close, indent):
         f'<meta property="og:image:width" content="1200"{close}',
         f'<meta property="og:image:height" content="630"{close}',
         f'<meta name="twitter:card" content="summary_large_image"{close}',
-        f'<link rel="preconnect" href="https://fonts.googleapis.com"{close}',
-        f'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin{close}',
-        f'<link rel="stylesheet" href="{a(FONTS)}"{close}',
+        f'<link rel="preload" href="{prefix}assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin{close}',
+        f'<link rel="preload" href="{prefix}assets/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin{close}',
         f'<link rel="stylesheet" href="{prefix}css/main.css"{close}',
     ]
     if kind == 'home':

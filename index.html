@@ -18,9 +18,8 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Lora:ital,wght@0,600;1,400&amp;display=swap">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/main.css">
   <script type="application/ld+json">
   {
@@ -30,6 +29,11 @@
     "url": "https://juvenilebookseries.com/",
     "description": "Search and browse American girls’ and boys’ series books from 1880–1960: 951 series, with their books, authors, publishers and notes."
   }
+  </script>
+  <script>
+    // An address with a search: hide the browse section until the results
+    // show (see .has-query in css/main.css).
+    if (/[?&](q|type|genres)=/.test(location.search)) document.documentElement.classList.add('has-query');
   </script>
 </head>
 <body>
@@ -70,14 +74,29 @@
       <h2>Browse the collection</h2>
       <p class="sub" id="browse-total">Every series, by who it was written for, by genre, or A–Z.</p>
       <div class="type-cards">
-        <a class="type-card" href="?type=boys-series"><strong>Boys</strong><span data-count-type="boys-series"></span></a>
-        <a class="type-card" href="?type=girls-series"><strong>Girls</strong><span data-count-type="girls-series"></span></a>
-        <a class="type-card" href="?type=mixed-series"><strong>Boys &amp; Girls</strong><span data-count-type="mixed-series"></span></a>
-        <a class="type-card" href="?type=family-series"><strong>Family</strong><span data-count-type="family-series"></span></a>
-        <a class="type-card az" href="pages/complete-series-list.html"><strong>All series A–Z</strong><span id="count-all"></span></a>
+        <a class="type-card" href="?type=boys-series"><strong>Boys</strong><span data-count-type="boys-series">704 series</span></a>
+        <a class="type-card" href="?type=girls-series"><strong>Girls</strong><span data-count-type="girls-series">205 series</span></a>
+        <a class="type-card" href="?type=mixed-series"><strong>Boys &amp; Girls</strong><span data-count-type="mixed-series">35 series</span></a>
+        <a class="type-card" href="?type=family-series"><strong>Family</strong><span data-count-type="family-series">7 series</span></a>
+        <a class="type-card az" href="pages/complete-series-list.html"><strong>All series A–Z</strong><span id="count-all">951 series</span></a>
       </div>
       <h3>Popular genres</h3>
-      <div class="genre-tiles" id="genre-tiles"></div>
+      <div class="genre-tiles" id="genre-tiles">
+        <a href="?genres=adventure">adventure <span>380</span></a>
+        <a href="?genres=outdoor-adventure">outdoor adventure <span>199</span></a>
+        <a href="?genres=mystery">mystery <span>169</span></a>
+        <a href="?genres=school-story">school story <span>139</span></a>
+        <a href="?genres=historical-fiction">historical fiction <span>123</span></a>
+        <a href="?genres=travel">travel <span>117</span></a>
+        <a href="?genres=military">military <span>102</span></a>
+        <a href="?genres=war">war <span>97</span></a>
+        <a href="?genres=sports">sports <span>97</span></a>
+        <a href="?genres=aviation">aviation <span>83</span></a>
+        <a href="?genres=camp">camp <span>71</span></a>
+        <a href="?genres=scouting">scouting <span>63</span></a>
+        <a href="?genres=western">western <span>63</span></a>
+        <a href="?genres=sea-story">sea story <span>59</span></a>
+      </div>
     </div>
     <div id="results-meta" class="results-meta" style="display:none">
       <span id="results-count"></span>
@@ -96,9 +115,10 @@
     Juvenile Series Books
   </footer>
 
-  <script src="js/search-index.js"></script>
-  <script src="js/search.js"></script>
-  <script src="js/main.js"></script>
+  <!-- defer: the page shows first; the scripts run, in order, once it's ready. -->
+  <script src="js/search-index.js" defer></script>
+  <script src="js/search.js" defer></script>
+  <script src="js/main.js" defer></script>
 
 </body>
 </html>
